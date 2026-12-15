@@ -1,0 +1,1547 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PawGuard – Anti-Ant Cat Bowl</title>
+<meta name="claude:search" content="PawGuard bilingual (English and Traditional Chinese) shop for a customizable anti-ant cat bowl with a 3D preview, toggleable 3D cat model and instruction callout boxes, bowl size recommendation by breed, height, weight and food type, 7-ELEVEN / FamilyMart / Home Delivery shipping, add-on accessories, guest or member checkout with points, order tracking, and an admin dashboard.">
+<style>
+:root{--bg:#f4f7fb;--fg:#0b0b0c;--card:#fff;--mut:#586270;--ac:#0a66d8;--bd:#d5dde8;--bad:#c0392b;--ok:#15803d;--warn:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d10;--fg:#f2f5f9;--card:#161a20;--mut:#9aa6b6;--ac:#3d9bff;--bd:#2a313b;--bad:#ff7a6b;--ok:#4ade80;--warn:#fbbf24}}
+:root[data-theme="dark"]{--bg:#0b0d10;--fg:#f2f5f9;--card:#161a20;--mut:#9aa6b6;--ac:#3d9bff;--bd:#2a313b;--bad:#ff7a6b;--ok:#4ade80;--warn:#fbbf24}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;font-size:14px}
+header{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:#0f172a;color:#fff;flex-wrap:wrap}
+header b{font-size:19px;letter-spacing:.5px}header small{opacity:.75;margin-left:8px}header button{background:#1e293b;color:#fff;border-color:#475569}header button.on{background:var(--ac);border-color:var(--ac)}header div{display:flex;gap:6px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:var(--fg)}
+button{padding:7px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);cursor:pointer;transition:all .15s ease}
+button.p,button.on{background:var(--ac);color:#fff;border-color:var(--ac)}button.d{color:var(--bad);border-color:var(--bad)}
+input:not([type=range]):not([type=checkbox]):not([type=color]),select,textarea{width:100%;padding:7px;margin:3px 0 8px;border-radius:8px;border:1px solid var(--bd);background:var(--card)}
+input[type=color]{width:42px;height:34px;padding:2px;border:1px solid var(--bd);border-radius:8px;background:var(--card);cursor:pointer}input[type=range]{width:100%;accent-color:var(--ac)}
+label{font-size:12px;color:var(--mut)}
+.w{max-width:1040px;margin:0 auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}.c h3{margin:0 0 8px;font-size:15px}
+.full{grid-column:1/-1}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+
+/* Bright, balanced neutral studio backdrop so light shells, dark charcoal trays, black silicone pads, stainless steel & cat are all crystal clear */
+#view{height:440px;touch-action:none;cursor:grab;position:relative;border-radius:12px;border:1px solid #cbd5e1;background:radial-gradient(circle at 50% 38%,#ffffff 0%,#edf2f7 56%,#d8e1ec 100%);box-shadow:inset 0 1px 10px rgba(15,23,42,.08);overflow:hidden;margin-bottom:6px}
+#view:active{cursor:grabbing}#view canvas{display:block;width:100%;height:100%}
+.vctrl{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:5;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto;touch-action:manipulation}
+.vctrl button{padding:6px 12px;font-size:12px;border-radius:99px;background:rgba(255,255,255,.94);color:#334155;border:1px solid #cbd5e1;backdrop-filter:blur(6px);font-weight:600;box-shadow:0 2px 8px rgba(15,23,42,.12)}
+.vctrl button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.vctrl button.cat-btn.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.vctrl button.off-state{background:rgba(255,255,255,.88);color:#475569;border-color:#94a3b8}
+.vleg{position:absolute;bottom:8px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none;z-index:3}
+.vleg span{font-size:11px;color:#1e293b;background:rgba(255,255,255,.88);padding:4px 10px;border-radius:99px;border:1px solid #cbd5e1;backdrop-filter:blur(4px);box-shadow:0 1px 4px rgba(15,23,42,.08)}
+
+/* Clear 3D anatomical & ergonomic callout pins */
+#annolayer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.anno-pin{position:absolute;transform:translate(-50%,-100%);background:rgba(15,23,42,.88);color:#f8fafc;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:5px 8px;font-size:11px;line-height:1.3;max-width:190px;box-shadow:0 4px 12px rgba(15,23,42,.22);backdrop-filter:blur(4px);transition:opacity .15s ease}
+.anno-pin b{display:block;color:#7dd3fc;font-size:11px;margin-bottom:1px}
+.anno-pin::after{content:'';position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border-width:5px 5px 0;border-style:solid;border-color:rgba(15,23,42,.88) transparent transparent}
+
+.besbox{margin-top:10px;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:rgba(10,102,216,.04)}
+.beshd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.beshd b{font-size:13px;color:var(--ac)}
+.ergo-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.ergo-ok{background:rgba(22,163,74,.14);color:var(--ok);border:1px solid rgba(22,163,74,.3)}
+.ergo-warn{background:rgba(217,119,6,.15);color:var(--warn);border:1px solid rgba(217,119,6,.32)}
+.srow{margin:8px 0 4px}
+.srow-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;margin-bottom:2px}
+.srow-rng{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.mini-btn{padding:2px 8px;font-size:11px;border-radius:6px}
+.tabs{display:flex;gap:6px;padding:10px 12px 0;max-width:1040px;margin:0 auto;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 4px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.hero-prod{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sw{display:flex;gap:10px;margin:4px 0 10px;flex-wrap:wrap;align-items:center}
+.sw button{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--bd);background:var(--card);font-size:12px;font-weight:500}
+.sw button .dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.22);flex-shrink:0}
+.sw button.sel{border-color:var(--ac);outline:2px solid rgba(10,102,216,.28);font-weight:700}
+.ai-note{padding:10px 12px;border-radius:9px;border:1px solid var(--bd);background:rgba(10,102,216,.04);font-size:12px;line-height:1.45;margin:8px 0 10px}
+.chk-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.chk-list label{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:var(--fg);cursor:pointer;line-height:1.35}
+.chk-list input[type=checkbox]{margin-top:2px;flex-shrink:0}
+.pill-warn{display:inline-block;padding:4px 9px;border-radius:8px;background:rgba(217,119,6,.14);color:var(--warn);border:1px solid rgba(217,119,6,.3);font-size:12px;margin:4px 0}
+.pill-lock{display:inline-block;padding:4px 9px;border-radius:8px;background:rgba(192,57,43,.11);color:var(--bad);border:1px solid rgba(192,57,43,.28);font-size:12px;margin:4px 0}
+.pill-ok{display:inline-block;padding:4px 9px;border-radius:8px;background:rgba(21,128,61,.12);color:var(--ok);border:1px solid rgba(21,128,61,.28);font-size:12px;margin:4px 0}
+.engr-box{padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:rgba(15,23,42,.025);margin-top:8px}
+.addon-box{padding:10px 12px;border-radius:10px;border:1.5px solid rgba(10,102,216,.28);background:rgba(10,102,216,.04);margin-bottom:10px}
+.addon-box h4{margin:0 0 6px;font-size:13px;color:var(--ac)}
+.addon-item{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--bd);font-size:12.5px;color:var(--fg);cursor:pointer}
+.addon-item:last-of-type{border-bottom:none}
+.addon-item input[type=checkbox]{margin-top:2px;flex-shrink:0}
+.m{color:var(--mut);font-size:12px}.tag{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--ac);color:#fff;font-size:12px}.tag.x{background:var(--bad)}
+.tot{font-weight:700;font-size:16px}.st{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.st span{padding:3px 8px;border-radius:99px;border:1px solid var(--bd);font-size:12px}.st .a{background:var(--ac);color:#fff;border-color:var(--ac)}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:8px 14px;border-radius:99px;z-index:10}#toast[hidden]{display:none}
+[hidden]{display:none!important}.sc{overflow-x:auto}
+.rdm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:8px}
+.rdm-card{border:1px solid var(--bd);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:rgba(10,102,216,.025)}
+.rdm-card h4{margin:0;font-size:14px}
+.rdm-pts{font-size:26px;font-weight:800;color:var(--ac);line-height:1.1}
+.rdm-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(10,102,216,.1);color:var(--ac);display:inline-block}
+.rdm-rules{font-size:12.5px;line-height:1.5;padding:9px 11px;border-radius:9px;border:1px solid var(--bd);background:rgba(15,23,42,.03);margin-top:8px}
+.rdm-flex-prev{padding:8px 10px;border-radius:8px;background:rgba(21,128,61,.09);border:1px solid rgba(21,128,61,.26);color:var(--ok);font-size:12.5px;font-weight:600;margin:4px 0 8px}
+</style></head><body>
+<header><span><b data-i="brand"></b><small data-i="tag"></small></span><div><button data-go="shop" data-i="shop"></button><button data-go="admin" data-i="nAdmin"></button><button id="lg">繁中</button></div></header>
+<main id="shop">
+<div class="tabs"><button data-tab="buy" data-i="nBuy"></button><button data-tab="redeem" data-i="nRedeem"></button><button data-tab="track" data-i="nTrack"></button><button data-tab="acct" data-i="nAcct"></button></div>
+<section id="tab-buy" class="w">
+ <div class="c full" id="pp"><div class="hero-prod" id="pbtns"></div></div>
+
+ <div class="c" id="cprof"><h3 data-i="tProfile"></h3>
+  <label data-i="lBreed"></label><select id="ibr"></select>
+  <div class="row" style="grid-template-columns:1fr 1fr">
+   <div><label data-i="lH"></label><input id="ih" type="number" min="12" max="50" step="0.5"></div>
+   <div><label data-i="lW"></label><input id="iw" type="number" min="0.8" max="15" step="0.1"></div>
+  </div>
+  <div id="rngwarn"></div>
+  <label data-i="lF"></label><select id="ifd"><option value="dry" data-i="fDry"></option><option value="wet" data-i="fWet"></option></select>
+  <div style="margin-top:8px"><b style="font-size:12.5px" data-i="besCondTitle"></b></div>
+  <div class="chk-list">
+   <label id="lsn"><input id="isn" type="checkbox"> <span data-i="lSen"></span></label>
+   <label id="lmed"><input id="imed" type="checkbox"> <span data-i="lMed"></span></label>
+   <label id="lneu"><input id="ineu" type="checkbox"> <span data-i="lNeu"></span></label>
+   <label id="lcco"><input id="icco" type="checkbox"> <span data-i="lCco"></span></label>
+   <label id="lbs"><input id="ibs" type="checkbox"> <span data-i="lBs"></span></label>
+  </div>
+ </div>
+
+ <div class="c" id="crec"><h3 data-i="tRec"></h3><div id="rec"></div>
+  <div id="bespanel" class="besbox" hidden>
+   <div class="beshd"><b data-i="besTune"></b><span id="besbadge" class="ergo-badge ergo-ok"></span></div>
+   <div class="srow">
+    <div class="srow-top"><span><span data-i="lBesH"></span>: <b id="vbesh"></b></span><button type="button" class="mini-btn" id="besrst" data-i="bResetH"></button></div>
+    <input id="besh" type="range" min="5.0" max="13.5" step="0.1" value="8.0">
+    <div class="srow-rng"><span id="beshmin">5.0 cm</span><span id="beshideal"></span><span id="beshmax">13.5 cm</span></div>
+   </div>
+   <div class="srow">
+    <div class="srow-top"><span><span data-i="lBesT"></span>: <b id="vbest">11.0°</b></span><span class="m" data-i="besTRng"></span></div>
+    <input id="best" type="range" min="10" max="12" step="0.5" value="11">
+    <div class="srow-rng"><span>10.0°</span><span>11.0°</span><span>12.0°</span></div>
+   </div>
+   <p class="m" style="margin:6px 0 0" data-i="besLockNote"></p>
+  </div>
+ </div>
+
+ <div class="c full" id="ccust"><h3 data-i="tCust"></h3>
+  <div id="view">
+   <div class="vctrl">
+    <button type="button" id="bcat" class="cat-btn on" data-i="bCatOn"></button>
+    <button type="button" id="bergo" class="on" data-i="bErgoOn"></button>
+    <button type="button" id="bcam" data-i="bResetCam"></button>
+   </div>
+   <div id="annolayer"></div>
+   <div class="vleg" id="vlegbar"><span id="vleg"></span><span id="vcatstat"></span></div>
+  </div><div class="m" data-i="hint"></div>
+  <label><span data-i="lEx"></span> <b id="vex"></b></label><input id="ex" type="range" min="0" max="100" value="0">
+
+  <div class="ai-note" id="aicolnote"></div>
+
+  <div class="row" style="grid-template-columns:1fr 1fr">
+   <div>
+    <label data-i="cShell"></label>
+    <div class="sw" id="sw1"></div>
+    <div id="custc1box" hidden style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+     <input id="c1cust" type="color" value="#6b8cce"><span class="m" data-i="cCustPick1"></span>
+    </div>
+   </div>
+   <div>
+    <label data-i="cTray"></label>
+    <div class="sw" id="sw2"></div>
+    <div id="custc2box" hidden style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+     <input id="c2cust" type="color" value="#3d5a73"><span class="m" data-i="cCustPick2"></span>
+    </div>
+   </div>
+  </div>
+  <p class="m" id="cpadnote"></p>
+  <input id="c1" type="hidden" value="#f5f2eb"><input id="c2" type="hidden" value="#2c333d"><input id="c3" type="hidden" value="#14171c">
+
+  <div class="engr-box">
+   <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--fg);cursor:pointer">
+    <input id="iengr" type="checkbox" checked style="margin-top:3px">
+    <span><b data-i="lEngr"></b><br><span class="m" id="lengrsub"></span></span>
+   </label>
+   <div id="engrfields" class="row" style="grid-template-columns:2fr 1fr;margin-top:8px">
+    <div><label data-i="lName"></label><input id="nm" type="text" value="Miu" maxlength="12"></div>
+    <div><label data-i="lIcon"></label><select id="el"><option>🐾</option><option>❤️</option><option>⭐</option><option>🐟</option><option>🌸</option><option>🐱</option></select></div>
+   </div>
+   <div id="engrnote"></div>
+  </div>
+ </div>
+
+ <div class="c" id="cship"><h3 data-i="tShip"></h3>
+  <label data-i="lNm"></label><input id="sn">
+  <label data-i="lPh"></label><input id="sp" inputmode="tel">
+  <label data-i="lShipMethod"></label>
+  <select id="sship">
+   <option value="711" data-i="ship711"></option>
+   <option value="familymart" data-i="shipFm"></option>
+   <option value="home" data-i="shipHome"></option>
+  </select>
+  <div id="shipfeenote"></div>
+  <label data-i="lCty"></label><input value="Taiwan 臺灣" disabled>
+  <label data-i="lCity"></label><select id="sc"></select>
+  <label data-i="lDist"></label><select id="sd"></select>
+  <div id="cvsbox">
+   <label data-i="lStore"></label><input id="sstore" data-ph="phStore">
+  </div>
+  <div id="homebox" hidden>
+   <label data-i="lSt"></label><input id="sa">
+  </div>
+  <label data-i="lNt"></label><textarea id="so" rows="2"></textarea>
+  <label data-i="lVc"></label><input id="sv">
+  <label data-i="lPay"></label>
+  <select id="spay"></select>
+  <div id="paylocknote"></div>
+  <div class="m" style="margin-top:6px" data-i="dn"></div>
+ </div>
+
+ <div class="c" id="csum"><h3 data-i="tSum"></h3>
+  <div class="addon-box" id="addonbox">
+   <h4 data-i="adT"></h4>
+   <div class="m" id="adintro" style="margin-bottom:6px"></div>
+   <label class="addon-item">
+    <span style="display:flex;align-items:flex-start;gap:8px">
+     <input id="add_bowl" type="checkbox">
+     <span id="lbl_add_bowl"></span>
+    </span>
+    <b id="prc_add_bowl" style="white-space:nowrap"></b>
+   </label>
+   <label class="addon-item">
+    <span style="display:flex;align-items:flex-start;gap:8px">
+     <input id="add_pad" type="checkbox">
+     <span id="lbl_add_pad"></span>
+    </span>
+    <b id="prc_add_pad" style="white-space:nowrap"></b>
+   </label>
+   <div class="m" id="adcb_note" style="margin-top:6px;color:var(--ok);font-weight:500"></div>
+  </div>
+  <div id="sum"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="p" id="bg" data-i="bGuest"></button><button id="bm" data-i="bMem"></button></div>
+ </div>
+</section>
+<section id="tab-redeem" class="w" hidden><div class="c" id="rdm-bal"></div><div class="c" id="rdm-flex"></div><div class="c full" id="rdm-cat"></div><div class="c full" id="rdm-hist"></div></section>
+<section id="tab-track" class="w" hidden><div class="c"><h3 data-i="tTrack"></h3><label data-i="lOid"></label><input id="to"><label data-i="lPh"></label><input id="tp" inputmode="tel"><button class="p" id="tf" data-i="find"></button></div><div class="c" id="tres"></div></section>
+<section id="tab-acct" class="w" hidden><div class="c"><h3 data-i="tAcct"></h3><div id="acct"></div></div><div class="c" id="ahist"></div></section>
+</main>
+<main id="admin" hidden>
+ <section id="adl" class="w"><div class="c"><h3 data-i="aLogin"></h3><label data-i="lCode"></label><input id="ac"><label data-i="lPw"></label><input id="ap" type="password"><button class="p" id="ab" data-i="login"></button></div></section>
+ <div id="adm" hidden><div class="tabs"><button data-at="ord" data-i="aOrd"></button><button data-at="prc" data-i="aPrice"></button><button data-at="rdm" data-i="aRdm"></button><button data-at="sta" data-i="aStat"></button><button data-at="spc" data-i="aSpec"></button><button id="aout" data-i="logout"></button></div><section class="w" id="at"></section></div>
+</main>
+<div id="toast" hidden></div>
+<div hidden>
+ <input id="h" type="range" min="12" max="50" value="25"><input id="w" type="range" min="0.8" max="15" value="4"><input id="t" type="range" min="10" max="25" value="15"><input id="md" type="range" min="1.3" max="1.5" step="0.05" value="1.4"><input id="gp" type="range" min="5.5" max="10" step="0.5" value="5.5">
+ <select id="hab"><option value="dry">d</option><option value="wet">w</option><option value="fast">f</option></select><select id="fc"><option value="std">s</option><option value="narrow">n</option><option value="wide">w</option><option value="large">l</option><option value="flat">f</option></select><select id="br"><option value="custom">c</option></select>
+ <b id="vh"></b><b id="vw"></b><b id="vt"></b><b id="vd"></b><b id="vg"></b><table id="spec"></table>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>const T=THREE,$=id=>document.getElementById(id),view=$('view'),R=Math.PI/180;
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;view.appendChild(renderer.domElement);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,1,600);
+
+// Studio environment reflection map for brushed stainless steel bowl & satin plastic shell
+(()=>{const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#ffffff');gr.addColorStop(.28,'#e2e8f0');gr.addColorStop(.5,'#64748b');gr.addColorStop(.56,'#cbd5e1');gr.addColorStop(.8,'#475569');gr.addColorStop(1,'#334155');
+ g.fillStyle=gr;g.fillRect(0,0,512,256);
+ g.fillStyle='rgba(255,255,255,.96)';g.beginPath();g.ellipse(145,52,78,24,0,0,Math.PI*2);g.fill();
+ g.fillStyle='rgba(255,248,236,.9)';g.beginPath();g.ellipse(385,62,68,20,0,0,Math.PI*2);g.fill();
+ g.fillStyle='rgba(241,245,249,.75)';g.fillRect(0,122,512,10);
+ const tex=new T.CanvasTexture(c);tex.mapping=T.EquirectangularReflectionMapping;scene.environment=tex;
+})();
+
+// Balanced studio 3-point lighting optimized for light studio background
+scene.add(new T.HemisphereLight(0xffffff,0x64748b,.86));
+[[26,44,30,.92],[-28,26,-20,.58],[16,18,-34,.62],[0,-24,18,.32]].forEach(a=>{const l=new T.DirectionalLight(0xffffff,a[3]);l.position.set(a[0],a[1],a[2]);scene.add(l)});
+
+let az=-.68,el=.40,dist=74,root=null,P={},showCat=true,showErgo=true,annoPts=[];
+const lathe=(pts,m,s)=>new T.Mesh(new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),s||72),m);
+const polar=(r,deg)=>[r*Math.sin(deg*R),r*Math.cos(deg*R)];
+
+// Breed-specific anatomical proportions for realistic 3D cat scaling
+const CAT_MORPH={
+ munchkin:  {legRatio:.46,bodyLen:1.14,cheek:1.04,muz:1.00,earFold:false,tailThick:1.05},
+ singapura: {legRatio:.58,bodyLen:.98, cheek:.98, muz:1.02,earFold:false,tailThick:.85},
+ dsh:       {legRatio:.58,bodyLen:1.02,cheek:1.00,muz:1.02,earFold:false,tailThick:.95},
+ siamese:   {legRatio:.62,bodyLen:1.12,cheek:.86, muz:1.22,earFold:false,tailThick:.72},
+ bsh:       {legRatio:.53,bodyLen:.96, cheek:1.22,muz:.82, earFold:false,tailThick:1.22},
+ blh:       {legRatio:.53,bodyLen:.97, cheek:1.24,muz:.82, earFold:false,tailThick:1.38},
+ fold:      {legRatio:.54,bodyLen:.97, cheek:1.20,muz:.84, earFold:true, tailThick:1.15},
+ exotic:    {legRatio:.52,bodyLen:.94, cheek:1.28,muz:.48, earFold:false,tailThick:1.25},
+ persian:   {legRatio:.51,bodyLen:.95, cheek:1.30,muz:.42, earFold:false,tailThick:1.45},
+ bengal:    {legRatio:.61,bodyLen:1.10,cheek:.95, muz:1.10,earFold:false,tailThick:.85},
+ ragdoll:   {legRatio:.56,bodyLen:1.08,cheek:1.14,muz:.96, earFold:false,tailThick:1.38},
+ mainecoon: {legRatio:.59,bodyLen:1.16,cheek:1.14,muz:1.18,earFold:false,tailThick:1.45},
+ norwegian: {legRatio:.59,bodyLen:1.12,cheek:1.08,muz:1.12,earFold:false,tailThick:1.38},
+ savannah:  {legRatio:.65,bodyLen:1.15,cheek:.88, muz:1.18,earFold:false,tailThick:.78}
+};
+
+function buildCat(catH,catW,breedKey,bowlD,tiltDeg,frontRimX,frontRimY,Ro,ergoOk){
+ const g=new T.Group();
+ const m=CAT_MORPH[breedKey]||CAT_MORPH.dsh;
+ const s=catH/25;
+ const expectedW=4.2*Math.pow(catH/25,2.35);
+ const girth=Math.max(.82,Math.min(1.34,Math.sqrt(catW/Math.max(.8,expectedW))));
+
+ const col=ergoOk?0x0284c7:0xd97706;
+ const spineCol=ergoOk?0x16a34a:0xd97706;
+ const bodyMat=new T.MeshStandardMaterial({color:0x64748b,roughness:.45,metalness:.06,transparent:true,opacity:.32,depthWrite:false});
+ const rimMat=new T.MeshStandardMaterial({color:col,roughness:.35,metalness:.1,transparent:true,opacity:.45,depthWrite:false});
+ const spineMat=new T.MeshBasicMaterial({color:spineCol,transparent:true,opacity:.92});
+
+ const standPad=Math.max(1.2,1.6*s);
+ const chestX=Math.max(Ro+standPad,frontRimX+6.8*s);
+ const shX=chestX+1.4*s;
+ const shY=catH;
+ const torsoLen=13.6*s*m.bodyLen;
+ const hipX=shX+torsoLen;
+ const hipY=shY*(m.legRatio<.5?0.97:1.01);
+
+ // 1. Anatomically lofted feline torso
+ const nU=28,nV=24,tPos=[],tIdx=[];
+ for(let i=0;i<=nU;i++){
+  const u=i/nU;
+  const x=(chestX-1.6*s)+u*(torsoLen+3.4*s);
+  const arch=Math.sin(u*Math.PI)*.55*s;
+  const cy=shY-(2.2*s)+arch+(u>.7?-(u-.7)*1.4*s:0);
+  const env=Math.sin(Math.pow(u,.78)*Math.PI);
+  const waist=1-.13*Math.exp(-Math.pow((u-.68)/.14,2));
+  const ry=(3.75*s)*Math.pow(Math.max(.04,env),.58)*waist*girth;
+  const rx=(3.15*s)*Math.pow(Math.max(.04,env),.62)*waist*girth;
+  for(let j=0;j<=nV;j++){
+   const th=j/nV*Math.PI*2;
+   tPos.push(x,cy+ry*Math.sin(th),rx*Math.cos(th));
+  }
+ }
+ for(let i=0;i<nU;i++)for(let j=0;j<nV;j++){
+  const a=i*(nV+1)+j,b=a+nV+1;
+  tIdx.push(a,b,a+1,a+1,b,b+1);
+ }
+ const torsoGeo=new T.BufferGeometry();
+ torsoGeo.setAttribute('position',new T.Float32BufferAttribute(tPos,3));
+ torsoGeo.setIndex(tIdx);torsoGeo.computeVertexNormals();
+ g.add(new T.Mesh(torsoGeo,bodyMat));
+
+ // 2. Forelimbs & Hindlimbs resting cleanly on y = 0
+ const legR=.92*s*Math.sqrt(girth);
+ const pawZFront=1.75*s*girth,pawZHind=1.95*s*girth;
+ [-pawZFront,pawZFront].forEach(z=>{
+  const p0=new T.Vector3(shX,shY-1.8*s,z);
+  const p1=new T.Vector3(shX+1.1*s,shY*.52,z*1.04);
+  const p2=new T.Vector3(shX+.1*s,.85*s,z);
+  const p3=new T.Vector3(shX-.75*s,.45*s,z);
+  const curve=new T.CatmullRomCurve3([p0,p1,p2,p3]);
+  g.add(new T.Mesh(new T.TubeGeometry(curve,16,legR,12,false),bodyMat));
+  const paw=new T.Mesh(new T.SphereGeometry(1.18*s*Math.sqrt(girth),14,10),rimMat);
+  paw.scale.set(1.35,.58,1.08);paw.position.set(shX-.85*s,.48*s,z);g.add(paw);
+ });
+ [-pawZHind,pawZHind].forEach(z=>{
+  const p0=new T.Vector3(hipX-.4*s,hipY-2.0*s,z);
+  const p1=new T.Vector3(hipX-1.4*s,hipY*.54,z*1.06);
+  const p2=new T.Vector3(hipX+1.3*s,hipY*.24,z);
+  const p3=new T.Vector3(hipX+.55*s,.48*s,z);
+  const curve=new T.CatmullRomCurve3([p0,p1,p2,p3]);
+  g.add(new T.Mesh(new T.TubeGeometry(curve,16,legR*1.08,12,false),bodyMat));
+  const paw=new T.Mesh(new T.SphereGeometry(1.22*s*Math.sqrt(girth),14,10),rimMat);
+  paw.scale.set(1.38,.58,1.1);paw.position.set(hipX+.45*s,.5*s,z);g.add(paw);
+ });
+
+ // 3. S-Curved Tail
+ const tailR=.58*s*m.tailThick;
+ const tailCurve=new T.CatmullRomCurve3([
+  new T.Vector3(hipX+1.4*s,hipY-1.2*s,0),
+  new T.Vector3(hipX+4.2*s,hipY+1.8*s,0),
+  new T.Vector3(hipX+5.4*s,hipY+6.4*s,.4*s),
+  new T.Vector3(hipX+4.4*s,hipY+10.2*s,.8*s)
+ ]);
+ g.add(new T.Mesh(new T.TubeGeometry(tailCurve,20,tailR,12,false),bodyMat));
+
+ // 4. Neck & Head positioned at the bowl's front low lip
+ const headX=frontRimX+1.45*s;
+ const headY=Math.max(frontRimY+2.15*s,4.8);
+ const neckCurve=new T.CatmullRomCurve3([
+  new T.Vector3(chestX,shY-1.1*s,0),
+  new T.Vector3((chestX+headX)*.5,(shY+headY)*.5-.35*s,0),
+  new T.Vector3(headX+.6*s,headY+.35*s,0)
+ ]);
+ g.add(new T.Mesh(new T.TubeGeometry(neckCurve,18,1.95*s*Math.sqrt(girth),14,false),bodyMat));
+
+ const headG=new T.Group();
+ headG.position.set(headX,headY,0);
+ headG.rotation.z=.28;
+ const cranium=new T.Mesh(new T.SphereGeometry(2.85*s,22,18),bodyMat);
+ cranium.scale.set(1.02,.94,m.cheek);headG.add(cranium);
+ [-1.45*s*m.cheek,1.45*s*m.cheek].forEach(cz=>{
+  const ck=new T.Mesh(new T.SphereGeometry(1.45*s*m.cheek,14,12),bodyMat);
+  ck.position.set(-.65*s,-.55*s,cz*.78);headG.add(ck);
+ });
+ const muzProtrude=1.55*s*m.muz;
+ const muz=new T.Mesh(new T.SphereGeometry(1.22*s,16,12),rimMat);
+ muz.scale.set(.65+.55*m.muz,.78,1.02);
+ muz.position.set(-1.95*s-muzProtrude*.45,-.72*s,0);headG.add(muz);
+ const nose=new T.Mesh(new T.SphereGeometry(.38*s,10,8),spineMat);
+ nose.position.set(-2.55*s-muzProtrude*.78,-.45*s,0);headG.add(nose);
+ [-1.55*s*m.cheek,1.55*s*m.cheek].forEach(ez=>{
+  const ear=new T.Mesh(new T.ConeGeometry(1.08*s,2.45*s,14),rimMat);
+  ear.position.set(.15*s,2.85*s,ez*.82);
+  ear.rotation.x=ez>0?.22:-.22;
+  ear.rotation.z=m.earFold?.65:-.14;
+  headG.add(ear);
+ });
+ if(showErgo){
+  const wMat=new T.LineBasicMaterial({color:0x0284c7,transparent:true,opacity:.75});
+  [-1,1].forEach(side=>{
+   [-.18,0,.18].forEach(dy=>{
+    const wg=new T.BufferGeometry().setFromPoints([
+     new T.Vector3(-2.1*s,-.75*s,side*.9*s),
+     new T.Vector3(-2.6*s,(-.75+dy*2.2)*s,side*(3.4*s))
+    ]);
+    headG.add(new T.Line(wg,wMat));
+   });
+  });
+ }
+ g.add(headG);
+
+ // 5. Visual Ergonomic & Product Function Overlays + 3D Callout Anchor Coordinates
+ annoPts=[];
+ if(showErgo){
+  const mouthPt=new T.Vector3(frontRimX-.6*s,frontRimY-.35*s,0);
+  const neckMid=new T.Vector3((chestX+headX)*.5,(shY+headY)*.5-.35*s,0);
+  const spineCurve=new T.CatmullRomCurve3([
+   new T.Vector3(hipX,hipY-1.6*s,0),
+   new T.Vector3((hipX+shX)*.5,shY-1.1*s,0),
+   new T.Vector3(shX,shY-1.2*s,0),
+   neckMid,
+   new T.Vector3(headX-1.5*s,headY-.75*s,0),
+   mouthPt
+  ]);
+  g.add(new T.Mesh(new T.TubeGeometry(spineCurve,32,.18*s,8,false),spineMat));
+
+  const shMarker=new T.Mesh(new T.SphereGeometry(.46*s,14,12),spineMat);
+  shMarker.position.set(shX,shY-1.2*s,0);g.add(shMarker);
+  const dropGeo=new T.BufferGeometry().setFromPoints([new T.Vector3(shX,0,0),new T.Vector3(shX,shY-1.2*s,0)]);
+  g.add(new T.Line(dropGeo,new T.LineBasicMaterial({color:spineCol,transparent:true,opacity:.5})));
+
+  // Define clear 3D anchor points for the 4 explanatory callout labels
+  annoPts=[
+   {key:'annoNeck',pos:new T.Vector3(shX+1.5*s,shY+1.2*s,0)},
+   {key:'annoLip',pos:new T.Vector3(frontRimX+.4*s,frontRimY+1.2*s,0)},
+   {key:'annoWhisker',pos:new T.Vector3(-bowlD*.35,frontRimY+Math.sin(tiltDeg*R)*(bowlD*.65)+1.0,0)},
+   {key:'annoMoat',pos:new T.Vector3(0,1.6,Ro-.8)}
+  ];
+ }
+ return g;
+}
+
+function build(){
+ const h=+$('h').value,w=+$('w').value,hab=$('hab').value,dp=+$('md').value,SP=window.SPEC||null,tilt=SP?SP.tilt:+$('t').value;
+ const d=SP?SP.d:(hab=='wet'?2.4:2.8),D=SP?SP.D:15.5,Rr=D/2,Rs=Rr+.8,Ro=Rs+4,tn=Math.tan(tilt*R);
+ const FT=.55,Hw=dp+FT,gp=+$('gp').value/10,lipIn=Rs+gp,rbb=Rr*.62,sT=Math.sin(tilt*R),yc=SP?SP.front-FT+Rr*sT:Math.max(d*Math.cos(tilt*R)+rbb*sT+.8,Math.max(.32*h,Hw+1.5)-FT+(Rs+.04)*sT);
+ if(root){scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+ root=new T.Group();
+
+ // 1. Water Moat Tray (L-section floor + outer wall + inward anti-splash lip)
+ const tm=new T.MeshStandardMaterial({color:$('c2').value,roughness:.44,metalness:.05,envMapIntensity:.55,side:T.DoubleSide}),tray=new T.Group();
+ const tp=[[0,.3],[Ro-.6,.3],[Ro-.6,0],[Ro,0],[Ro,Hw]];
+ for(let i=1;i<=8;i++){const a=i/8*Math.PI/2;tp.push([Ro-.8+.8*Math.cos(a),Hw+.8*Math.sin(a)])}
+ tp.push([Ro-.8,Hw+.45]);
+ for(let i=1;i<=6;i++){const a=(1-i/6)*Math.PI/2;tp.push([Ro-.8+.45*Math.cos(a),Hw+.45*Math.sin(a)])}
+ tp.push([Ro-.35,FT],[0,FT],[0,.3]);
+ tray.add(lathe(tp,tm,96));
+
+ // Translucent water inside the 360° anti-ant moat channel
+ const waterH=FT+dp*.78;
+ const waterRing=new T.Mesh(
+  new T.RingGeometry(Rs+.35,Ro-.42,72),
+  new T.MeshStandardMaterial({color:0x38bdf8,roughness:.12,metalness:.1,transparent:true,opacity:.55,envMapIntensity:1.2,side:T.DoubleSide})
+ );
+ waterRing.rotation.x=-Math.PI/2;waterRing.position.y=waterH;
+ tray.add(waterRing);
+
+ // Inward lip with semicircular fill notch on its inner edge
+ const rn=1.1,sh=new T.Shape();sh.absarc(0,0,Ro-.8,0,Math.PI*2,false);
+ const hole=new T.Path(),N=720;
+ for(let i=0;i<=N;i++){const th=-Math.PI/2+i/N*Math.PI*2,x=lipIn*Math.atan2(Math.sin(th+Math.PI/2),Math.cos(th+Math.PI/2));
+  const r=lipIn+(Math.abs(x)<rn?Math.sqrt(rn*rn-x*x):0);const px=r*Math.cos(th),py=r*Math.sin(th);i?hole.lineTo(px,py):hole.moveTo(px,py)}
+ sh.holes.push(hole);
+ const lip=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.35,bevelEnabled:false,curveSegments:96}),tm);lip.rotation.x=-Math.PI/2;lip.position.y=Hw+.45;tray.add(lip);
+
+ // Bayonet hook cleats & detent bumps
+ for(let i=0;i<3;i++){const o=120*i,rr=Rs+.7,L=rr*30*R;
+  const [rx,rz]=polar(rr,85+o),roof=new T.Mesh(new T.BoxGeometry(L,.2,.7),tm);roof.position.set(rx,FT+.7,rz);roof.rotation.y=(85+o)*R;tray.add(roof);
+  const [px,pz]=polar(rr,98+o),post=new T.Mesh(new T.BoxGeometry(.35,.7,.7),tm);post.position.set(px,FT+.35,pz);post.rotation.y=(98+o)*R;tray.add(post);
+  const [bx,bz]=polar(rr,65+o),bump=new T.Mesh(new T.SphereGeometry(.14,12,8),tm);bump.position.set(bx,FT,bz);tray.add(bump)}
+
+ // 2. Plastic Outer Shell (cleanly seated inside tray floor without protruding rings)
+ const sm=new T.MeshStandardMaterial({color:$('c1').value,roughness:.44,metalness:.03,envMapIntensity:.52,side:T.DoubleSide}),shell=new T.Group();
+ const Rt=Rs+.04,cs=Math.cos(tilt*R),sn=Math.sin(tilt*R),LF=(f,v)=>{const w=v*v*v,rx=(1-w)*Rs+w*Rt*cs,rz=(1-w)*Rs+w*Rt;return [rx*Math.cos(f),v*(yc-Rt*sn*Math.cos(f)),rz*Math.sin(f)]},g=new T.BufferGeometry(),NU=96,NV=24,P3=[],IX=[];
+ for(let i=0;i<=NV;i++)for(let j=0;j<=NU;j++)P3.push(...LF(j/NU*Math.PI*2,i/NV));
+ for(let i=0;i<NV;i++)for(let j=0;j<NU;j++){const a=i*(NU+1)+j,c=a+NU+1;IX.push(a,a+1,c,a+1,c+1,c)}
+ g.setAttribute('position',new T.Float32BufferAttribute(P3,3));g.setIndex(IX);g.computeVertexNormals();
+ const sb=new T.Mesh(g,sm);shell.add(sb);
+
+ const lg=new T.Group();lg.position.y=yc;lg.rotation.z=-tilt*R;
+ const lr=new T.Mesh(new T.RingGeometry(Rs-.45,Rt+.06,64),sm);lr.rotation.x=-Math.PI/2;lr.position.y=-.01;lg.add(lr);
+ const seamRing=new T.Mesh(new T.TorusGeometry(Rs+.02,.08,10,72),new T.MeshStandardMaterial({color:0x64748b,roughness:.5,metalness:.2}));
+ seamRing.rotation.x=Math.PI/2;lg.add(seamRing);
+ shell.add(lg);
+
+ // Laser-engraved nameplate on front/side of shell
+ const engrOn=!$('iengr')||$('iengr').checked;
+ const labelTxt=(($('el')?$('el').value:'')+' '+($('nm')?$('nm').value:'')).trim();
+ if(engrOn&&labelTxt){
+  const mw=300,mh=60,mc=document.createElement('canvas');mc.width=mw;mc.height=mh;const mx=mc.getContext('2d');mx.font='bold 42px system-ui,sans-serif';mx.textAlign='center';mx.textBaseline='middle';mx.fillText(labelTxt,mw/2,mh/2+2);
+  const md=mx.getImageData(0,0,mw,mh).data,on=(c,r)=>c>=0&&r>=0&&c<mw&&r<mh&&md[(r*mw+c)*4+3]>110,y0=Math.max(dp+.8+2.1,.6*(yc+Rt*sn)),RP=[],RI=[];
+  for(let r=0;r<=mh;r++)for(let c=0;c<=mw;c++){const f=Math.PI-(c-mw/2)*.05/Rs,y=y0+(mh/2-r)*.05,q=LF(f,Math.min(1,y/(yc-Rt*sn*Math.cos(f)))),k=on(c,r)&&on(c-1,r)&&on(c,r-1)&&on(c-1,r-1)?.014:0;RP.push(q[0]+k*Math.cos(f),q[1],q[2]+k*Math.sin(f))}
+  for(let r=0;r<mh;r++)for(let c=0;c<mw;c++)if(on(c,r)){const a=r*(mw+1)+c,e2=a+mw+1;RI.push(a,e2,a+1,a+1,e2,e2+1)}
+  const rg=new T.BufferGeometry();rg.setAttribute('position',new T.Float32BufferAttribute(RP,3));rg.setIndex(RI);rg.computeVertexNormals();
+  const lum=parseInt($('c1').value.slice(1,3),16)*.3+parseInt($('c1').value.slice(3,5),16)*.6+parseInt($('c1').value.slice(5,7),16)*.1;
+  shell.add(new T.Mesh(rg,new T.MeshStandardMaterial({color:lum>135?0x332b24:0xf5e6d3,roughness:.65,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})));
+ }
+
+ const fm=new T.MeshStandardMaterial({color:$('c1').value,roughness:.45,envMapIntensity:.45,side:T.DoubleSide}),fl=new T.Mesh(new T.CircleGeometry(Rs,48),fm);fl.rotation.x=-Math.PI/2;fl.position.y=.3;shell.add(fl);
+ const foot=new T.Mesh(new T.RingGeometry(Rs-.25,Rs,64),fm);foot.rotation.x=Math.PI/2;foot.position.y=.302;shell.add(foot);
+ for(let i=0;i<3;i++){const th=88+120*i,[lx,lz]=polar(Rs+.6,th),lug=new T.Mesh(new T.BoxGeometry(.9,.4,.5),sm);lug.position.set(lx,.3,lz);lug.rotation.y=th*R;shell.add(lug)}
+
+ // 3. Size-matched non-slip silicone pad underneath (recessed cleanly into tray underside y = 0..0.3)
+ const pm=new T.MeshStandardMaterial({color:$('c3').value,roughness:.92}),pad=new T.Group(),Rp=Ro-.65;
+ const pd0=new T.Mesh(new T.CylinderGeometry(Rp,Rp,.3,72),pm);pd0.position.y=.15;pad.add(pd0);
+ for(let k=1;k<=5;k++){const rg=new T.Mesh(new T.TorusGeometry(Rp*k/6,.07,6,72),pm);rg.rotation.x=Math.PI/2;rg.position.y=.02;pad.add(rg)}
+ root.add(pad);
+
+ // 4. Brushed 304 Stainless Steel Bowl
+ const bowl=new T.Group(),rb=Rr*.62;
+ const steelMat=new T.MeshStandardMaterial({color:0xd8e2ee,metalness:.84,roughness:.23,envMapIntensity:1.28,side:T.DoubleSide});
+ bowl.add(lathe([[0,-d],[rb,-d],[Rr,-.1],[Rs+.08,0],[Rs+.08,.24],[Rr-.18,.24],[rb-.18,-d+.22],[0,-d+.22]],steelMat,72));
+ const steelRim=new T.Mesh(new T.TorusGeometry(Rs+.04,.11,12,72),new T.MeshStandardMaterial({color:0xf1f5f9,metalness:.9,roughness:.16,envMapIntensity:1.4}));
+ steelRim.rotation.x=Math.PI/2;steelRim.position.y=.14;bowl.add(steelRim);
+
+ const isWet=(SP&&SP.food=='wet')||hab=='wet';
+ const foodMat=new T.MeshStandardMaterial({color:isWet?0x9a5b3c:0xb8844c,roughness:.78,metalness:.02});
+ const foodMound=new T.Mesh(new T.SphereGeometry(Rr*.68,24,14,0,Math.PI*2,0,Math.PI*.48),foodMat);
+ foodMound.scale.set(1.05,.32,.95);
+ foodMound.position.set(Rr*.18,-d*.62,0);
+ foodMound.rotation.z=tilt*R*.65;
+ bowl.add(foodMound);
+
+ bowl.position.y=yc+FT;bowl.rotation.z=-tilt*R;
+ const frontLipH=FT+yc-Rr*sT;
+
+ let cat=null;
+ annoPts=[];
+ if(showCat){
+  const catH=SP&&SP.catH?SP.catH:h;
+  const catW=SP&&SP.catW?SP.catW:w;
+  const breedKey=SP&&SP.breedKey?SP.breedKey:'dsh';
+  const ergoOk=SP&&SP.ergoOk!=null?SP.ergoOk:true;
+  cat=buildCat(catH,catW,breedKey,D,tilt,Rr*Math.cos(tilt*R),frontLipH,Ro,ergoOk);
+  root.add(cat);
+ }else if(showErgo){
+  annoPts=[
+   {key:'annoWhisker',pos:new T.Vector3(-D*.28,frontLipH+Math.sin(tilt*R)*(D*.65)+.8,0)},
+   {key:'annoMoat',pos:new T.Vector3(0,1.6,Ro-.8)}
+  ];
+ }
+ root.add(tray,shell,bowl);scene.add(root);P={shell,bowl,pad,cat,yc:yc+FT,FT};
+ $('vh').textContent=h+' cm';$('vw').textContent=w.toFixed(1)+' kg';$('vt').textContent=tilt+'°';$('vd').textContent=dp.toFixed(1)+' cm';$('vg').textContent=(gp*10).toFixed(1)+' mm';
+}
+
+const cl=v=>Math.max(0,Math.min(1,v));
+const pts=new Map();let pd=0;
+view.addEventListener('pointerdown',e=>{if(e.target.closest('.vctrl,button'))return;view.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){const a=[...pts.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+view.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);
+ if(pts.size==1){az-=(e.clientX-o[0])*.008;el=Math.max(-1.55,Math.min(1.55,el+(e.clientY-o[1])*.008))}
+ pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){const a=[...pts.values()],n=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);dist=Math.max(22,Math.min(160,dist*pd/n));pd=n}});
+['pointerup','pointercancel'].forEach(t=>view.addEventListener(t,e=>pts.delete(e.pointerId)));
+view.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(22,Math.min(160,dist*(1+e.deltaY*.001)))},{passive:false});
+function resize(){const r=view.getBoundingClientRect();if(r.width>0&&r.height>0){renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}}
+addEventListener('resize',resize);resize();
+
+function updateAnnotations(e){
+ const layer=$('annolayer');
+ if(!layer)return;
+ if(!showErgo||e>=.05||!annoPts.length){
+  layer.hidden=true;
+  if(layer.innerHTML)layer.innerHTML='';
+  return;
+ }
+ layer.hidden=false;
+ const w=view.clientWidth,h=view.clientHeight;
+ const tr=window._annoText||{};
+ let html='';
+ annoPts.forEach(pt=>{
+  const v=pt.pos.clone().project(cam);
+  if(v.z>1)return;
+  const x=Math.max(88,Math.min(w-88,(v.x*.5+.5)*w));
+  const y=Math.max(58,Math.min(h-36,(-v.y*.5+.5)*h));
+  const info=tr[pt.key];
+  if(info){
+   html+=`<div class="anno-pin" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px"><b>${info[0]}</b>${info[1]}</div>`;
+  }
+ });
+ layer.innerHTML=html;
+}
+
+(function loop(){
+ const e=$('ex').value/100;$('vex').textContent=Math.round(e*100)+'%';
+ if(P.bowl){
+  P.bowl.position.y=P.yc+45*e;
+  P.shell.rotation.y=-45*R*cl((e-.3)/.2);
+  P.shell.position.y=P.FT+28*cl((e-.5)/.5);P.pad.position.y=-16*cl((e-.7)/.3);
+  if(P.cat)P.cat.visible=showCat&&e<.05;
+ }
+ const ty=(showCat?10:5.5)+e*14;
+ cam.position.set(dist*Math.cos(el)*Math.sin(az),ty+dist*Math.sin(el),dist*Math.cos(el)*Math.cos(az));
+ cam.lookAt(showCat?5:0,ty,0);
+ updateAnnotations(e);
+ renderer.render(scene,cam);
+ requestAnimationFrame(loop);
+})();
+</script>
+<script>(()=>{
+const q=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I={
+ brand:['PawGuard','PawGuard'],
+ tag:['Anti-Ant Cat Bowl','防螞蟻貓碗'],
+ shop:['Shop','商店'],
+ nAdmin:['Admin','管理後台'],
+ nBuy:['Build & Buy','客製選購'],
+ nTrack:['Track order','訂單追蹤'],
+ nAcct:['Account','會員'],
+ tProd:['PawGuard Anti-Ant Ergonomic Cat Bowl Set','PawGuard 防螞蟻人體工學貓碗組'],
+ prodSub:['Complete 4-piece system: 304 stainless steel tilted bowl + anti-ant outer shell + 360° water moat tray + size-matched non-slip silicone pad.','完整四件式套組：304 不鏽鋼傾斜碗身＋防螞蟻隔絕碗殼＋360° 防蟻水槽＋對應尺寸防滑矽膠墊。'],
+ tProfile:['1. Your cat & Bespoke triggers','1. 您的貓咪與客製化條件'],
+ lBreed:['Breed','品種'],
+ lH:['Shoulder height (cm)','肩高（公分）'],
+ lW:['Weight (kg)','體重（公斤）'],
+ lF:['Usual food','平常食物'],
+ fDry:['Dry food','乾糧'],
+ fWet:['Wet food','濕食／罐頭'],
+ besCondTitle:['Special conditions & Bespoke 3D triggers (auto-checked when applicable):','特殊生理／客製 3D 觸發條件（符合時自動啟用全新 3D 列印碗身）：'],
+ lSen:['Senior / cervical spondylosis / joint arthritis','高齡／頸椎關節炎／椎間盤或關節問題'],
+ lMed:['Megaesophagus / chronic reflux / oral or jaw recovery','巨食道症／習慣性逆流嘔吐／口腔或下顎術後'],
+ lNeu:['Extreme brachycephaly / neurological balance / tripod (3-legged) mobility','極端扁臉呼吸構造／前庭神經失調／三腳貓平衡需求'],
+ lCco:['Custom 3D-printed colors outside the 2 Standard colors','想選擇標準 2 色以外的客製化顏色'],
+ lBs:['Other custom shell geometry (e.g., height-to-width mismatch / multi-cat rim)','其他需重新 3D 列印碗身之需求（如身高與口鼻寬度跨級、多貓專屬高度）'],
+ outRngWarn:['⚠ Measurements ({0} cm / {1} kg) exceed Standard S–L range (18–41 cm, 2.0–9.0 kg) → Bespoke 3D printing automatically activated.','⚠ 貓咪數值（{0} 公分 / {1} 公斤）超出標準 S–L 範圍（18–41 公分、2.0–9.0 公斤）→ 已自動切換為客製 3D 全新列印款。'],
+ tRec:['2. Smart suggestion','2. 智慧建議'],
+ bdry:['Dry-food bowl','乾糧碗'],
+ bwet:['Wet-food bowl','濕食碗'],
+ dSh:['shallow (wet food)','淺碗（濕食專用）'],
+ dDp:['standard dry-food depth','標準乾糧深度'],
+ bes:['Bespoke 3D','客製 3D 款'],
+ std:['Standard','標準款'],
+ sOpen:['Inner opening','內徑'],
+ sFront:['Front lip','前緣高度'],
+ sBack:['Back lip','後緣高度'],
+ sTilt:['Tilt','傾斜角'],
+ sDepth:['Depth','碗深'],
+ sVol:['Volume','容量'],
+ sRng:['Fits shoulder height','適用肩高'],
+ rSk:['Flat-faced breeds recommend Size M with generous cheek & whisker clearance.','短臉品種建議 M 號以保留充足臉頰與鬍鬚空間。'],
+ rStd:['Size follows shoulder height, cross-checked with weight.','依肩高選尺寸，並以體重交叉確認。'],
+ rBes:['Bespoke 3D active — custom printed body tailored to your cat’s exact measurements, medical ergonomics (10–12° tilt), or custom colors:','已啟用客製 3D 全新列印 — 針對以下原因量身打造碗身（10–12° 人體工學傾角）：'],
+ rSh:['Wet-food shallow depth: makes licking clean and effortless.','濕食淺碗深度：方便舌頭舔食且不沾臉頰。'],
+ rDp:['Dry-food depth: prevents kibble scatter while keeping whiskers fatigue-free across all breeds.','乾糧碗深度：防止飼料噴出，同時全品種皆保持寬敞不壓迫鬍鬚。'],
+ rExt:['Standard Size M (bowl Ø {0} cm × {1} cm deep, shell tilt {2}°): front lip depth {3} cm + back-edge rise {4} cm = back wall {5} cm. The {6} cm horizontal opening leaves ample room for cheeks and whiskers, and food gathers at the {3} cm front edge.','標準 M 號（碗徑 Ø {0} 公分 × 深 {1} 公分，碗殼傾斜 {2}°）：前緣深度 {3} 公分 + 後緣抬升 {4} 公分 = 後壁高度 {5} 公分。水平開口 {6} 公分，臉頰與鬍鬚不受擠壓，食物自然集中於 {3} 公分前緣。'],
+ besTune:['Guided Bespoke 3D Ergonomics','客製 3D 引導式人體工學微調'],
+ lBesH:['Front lip height','前緣高度'],
+ lBesT:['Ergonomic tilt','傾斜角度'],
+ bResetH:['Ideal ({0} cm)','理想值 ({0} cm)'],
+ besTRng:['Clinically safe 10–12° window','臨床安全 10–12° 區間'],
+ besLockNote:['Height range is dynamically locked within ±1.5 cm of your cat’s ideal sternum level (~32% of shoulder height) to prevent cervical strain or reflux.','高度範圍自動鎖定在貓咪理想胸骨高度（肩高約 32%）的 ±1.5 公分安全區間內，避免低頭或仰頭造成頸椎壓迫與逆流。'],
+ ergoIdeal:['✓ Ideal ergonomics ({0} cm shoulder)','✓ 符合肩高 {0} 公分理想工學'],
+ ergoHigh:['⚠ Slightly high — check chin clearance','⚠ 略高 — 注意下巴與前緣距離'],
+ ergoLow:['⚠ Slightly low — mild neck flexion','⚠ 略低 — 頸部微幅低垂'],
+ tCust:['3. Colours, 3D Cat Preview & Laser Engraving','3. 顏色配置、3D 貓咪人體工學預覽與雷射刻字'],
+ hint:['Drag to rotate 360° · scroll/pinch to zoom · toggle "3D Cat" or "Guides" anytime for an unobstructed bowl view','拖曳旋轉 360°・滾輪縮放・可隨時獨立關閉「3D 貓咪」或「文字指引」檢視純淨貓碗'],
+ lEx:['Assembled ↔ Exploded','組合 ↔ 分解'],
+ aiColTitle:['AI Color & Cost-Optimization Analysis (2×2 Core Palette):','AI 色彩偏好與製造成本優化分析（精選 2×2 核心配色）：'],
+ aiColBody:['• <b>Body (2 colors):</b> <b>Cream White</b> (#1 best-selling Nordic home tone; low virgin-resin masterbatch load & zero purge waste) & <b>Oat Sand</b> (warm neutral that hides minor wear and shares compatible mineral pigment dosing).<br>• <b>Water Tray (2 colors):</b> <b>Charcoal Slate</b> (hides mineral water scale & shares black silicone masterbatch supply) & <b>Morandi Sage</b> (high-converting botanical accent contrasting clearly with water). Need other colors? Check "Custom colors" above for Bespoke 3D printing.','• <b>碗身（精選 2 色）：</b><b>奶油白</b>（居家風銷量冠軍，原生料色母添加量最低、換色零廢料）與 <b>燕麥暖沙</b>（耐看耐刮且共用礦物色母體系）。<br>• <b>水槽（精選 2 色）：</b><b>曜石深灰</b>（耐水垢且與黑色矽膠墊共用深色母粒供應鏈）與 <b>莫蘭迪鼠尾草綠</b>（高轉換質感色且能清楚辨識水位）。若需其他顏色可勾選上方「客製化顏色」啟用客製 3D 列印。'],
+ cShell:['Body colour (2 AI-optimized options)','碗身顏色（AI 優選 2 色）'],
+ cTray:['Water tray colour (2 AI-optimized options)','水槽顏色（AI 優選 2 色）'],
+ cCream:['Cream White','奶油白'],
+ cSand:['Oat Sand','燕麥暖沙'],
+ cSlate:['Charcoal Slate','曜石深灰'],
+ cSage:['Morandi Sage','莫蘭迪鼠尾草綠'],
+ cCustPick1:['Custom 3D-printed body colour (Bespoke 3D)','客製 3D 列印碗身顏色（客製款）'],
+ cCustPick2:['Custom 3D-printed water tray colour (Bespoke 3D)','客製 3D 列印水槽顏色（客製款）'],
+ cPadSized:['Anti-slip silicone pad: Black only — <b>Size {0}</b> custom-fitted to your Size {0} tray (included).','防滑矽膠墊：僅黑色 — 隨附 <b>{0} 號專屬尺寸</b>（依尺寸分規貼合水槽底部）。'],
+ lEngr:['Include laser name & icon engraving (Standard & Bespoke 3D)','包含專屬寵物名字與圖示雷射雕刻（標準款與客製 3D 款皆適用）'],
+ lEngrSubStd:['Laser-engraved after ordering. Personalized orders lock Cash on Delivery (COD). Uncheck to save NTD {0} and unlock COD.','下單後進行雷射雕刻。選擇刻字屬於客製化訂單，將鎖定「貨到付款」；取消勾選可立即折抵 NTD {0} 並開放貨到付款。'],
+ lEngrSubBes:['Laser-engraved after ordering. Personalized orders lock Cash on Delivery (COD). Uncheck to unlock COD (Bespoke custom sizing price remains NTD {0} with no discount).','下單後進行雷射雕刻。選擇刻字屬於客製化訂單，將鎖定「貨到付款」；取消勾選可開放貨到付款（客製 3D 專屬尺寸價格維持 NTD {0}，不另折價）。'],
+ lName:['Pet name (laser-engraved)','寵物名字（雷射雕刻）'],
+ lIcon:['Icon','圖示'],
+ engrOnBadge:['🔒 Laser engraving selected → Prepaid online payment required (COD locked).','🔒 已選雷射刻字 → 需使用線上付款（已鎖定貨到付款）。'],
+ engrOffBadgeStd:['✓ Laser engraving removed → −NTD {0} discount applied & Cash on Delivery (COD) unlocked.','✓ 已取消雷射刻字 → 已折抵 NTD {0} 並開放貨到付款（COD）。'],
+ engrOffBadgeBes:['✓ Laser engraving removed → Cash on Delivery (COD) unlocked (Bespoke custom price remains NTD {0}).','✓ 已取消雷射刻字 → 已開放貨到付款（客製 3D 專屬尺寸價格維持 NTD {0}）。'],
+ bCatOn:['🐱 3D Cat: ON','🐱 3D 貓咪：開'],
+ bCatOff:['🐱 3D Cat: OFF','🐱 3D 貓咪：關'],
+ bErgoOn:['💬 Guides: ON','💬 文字指引：開'],
+ bErgoOff:['💬 Guides: OFF','💬 文字指引：關'],
+ bResetCam:['Reset view','重設視角'],
+ vLeg:['304 Stainless bowl · Outer shell · 360° water moat · Silicone pad','304 不鏽鋼碗・防蟻碗殼・360° 水槽・防滑矽膠墊'],
+ vCatStat:['Cat preview: {0} · {1} cm / {2} kg','貓咪比例：{0} · {1} 公分 / {2} 公斤'],
+ annoNeck:['1. Neutral Spine Alignment','1. 頸椎自然水平線'],
+ annoNeckSub:['Elevates food so neck stays level—prevents joint strain & reflux.','抬高食碗維持頸椎水平，減少低頭壓迫與逆流。'],
+ annoLip:['2. Chest-Height Front Rim','2. 胸口高度前緣'],
+ annoLipSub:['Low front edge matches sternum height for effortless scooping.','前緣高度貼合胸口，貓咪不用彎腰即可輕鬆進食。'],
+ annoWhisker:['3. Whisker-Free Wide Bowl','3. 寬口徑防鬍鬚疲勞'],
+ annoWhiskerSub:['Wide opening keeps sensitive whiskers clear of bowl walls.','寬敞碗口避免擠壓敏感鬍鬚，進食更放鬆。'],
+ annoMoat:['4. 360° Water Moat Barrier','4. 360° 物理防蟻水槽'],
+ annoMoatSub:['Surrounding water channel stops ants naturally without chemicals.','環形水槽自然阻隔螞蟻爬入，安全無毒。'],
+ tShip:['4. Delivery & Payment','4. 配送與付款方式'],
+ lNm:['Full name','姓名'],
+ lPh:['Phone','手機號碼'],
+ lShipMethod:['Delivery method','配送方式'],
+ ship711:['7-ELEVEN Convenience Store Pickup — Free Shipping','7-ELEVEN 超商取貨 — 免運費'],
+ shipFm:['FamilyMart Convenience Store Pickup — Free Shipping','FamilyMart 全家超商取貨 — 免運費'],
+ shipHome:['Home Delivery (+NTD {0} shipping)','宅配到府（+NTD {0} 運費）'],
+ shipFreeBadge:['✓ Free shipping (NTD 0) for all 7-ELEVEN & FamilyMart pickup orders.','✓ 7-ELEVEN／全家超商取貨享全面免運費優惠（NTD 0）。'],
+ shipHomeBadge:['🚚 Home Delivery surcharge: +NTD {0} (choose 7-ELEVEN or FamilyMart pickup for free shipping).','🚚 宅配到府需加收 NTD {0} 運費（選擇 7-ELEVEN 或全家超商取貨可享全面免運費）。'],
+ lCty:['Country','國家'],
+ lCity:['County / City','縣市'],
+ lDist:['District / Township','鄉鎮市區'],
+ lStore:['7-ELEVEN / FamilyMart Store Name or Store ID','超商門市名稱或店號（例如：台大門市 / 123456）'],
+ phStore:['e.g. Xinyi Store / 138492','請輸入門市名稱或 6 碼店號'],
+ lSt:['Street, number, floor (type in)','路街名、門牌、樓層（請自行填寫）'],
+ lNt:['Notes','備註'],
+ lVc:['Voucher code','優惠碼'],
+ lPay:['Payment method','付款方式'],
+ payPre:['Prepaid Online Payment (Credit Card / Bank Transfer / LINE Pay)','線上付款（信用卡／銀行轉帳／LINE Pay）'],
+ payCod:['Cash on Delivery (COD / 超商取貨付款)','貨到付款（COD／超商取貨付款）'],
+ payCodLocked:['Cash on Delivery (COD) — Locked for laser-engraved orders','貨到付款（COD）— 刻字客製訂單不適用'],
+ payLockMsgStd:['🔒 Laser name engraving is selected, so COD is locked. Uncheck laser engraving in Step 3 to save NTD {0} and unlock COD.','🔒 因已選擇寵物名字雷射雕刻，貨到付款已鎖定；若需貨到付款並折抵 NTD {0}，請於第 3 步取消勾選雷射刻字。'],
+ payLockMsgBes:['🔒 Laser name engraving is selected, so COD is locked. Uncheck laser engraving in Step 3 to unlock COD (Bespoke custom price remains NTD {0}).','🔒 因已選擇寵物名字雷射雕刻，貨到付款已鎖定；若需貨到付款，請於第 3 步取消勾選雷射刻字（客製 3D 價格維持 NTD {0}）。'],
+ payUnlockMsg:['✓ COD is available for non-engraved orders (or you may choose online payment).','✓ 未刻字訂單已開放貨到付款／超商取貨付款（亦可選擇線上付款）。'],
+ dn:['Delivery notes: Free shipping for all 7-ELEVEN & FamilyMart pickup orders; NTD {0} surcharge applies to Home Delivery. Keep your phone on; delivery takes 2–5 working days; orders can be cancelled only while "Processing".','配送提醒：7-ELEVEN 與全家超商取貨全面免運費，宅配到府加收 NTD {0} 運費。請保持手機暢通；約 2–5 個工作天送達；僅「處理中」可取消。'],
+ tSum:['5. Add-on Accessories & Checkout','5. 加購配件與結帳'],
+ adT:['Add-on Accessories (Set Exclusive)','專屬配件加購（隨主訂單加購）'],
+ adIntro:['Add a matching <b>Size {0}</b> replacement bowl or non-slip silicone pad to your order:','可隨原訂單加購同為 <b>{0} 號</b>的替換食碗或專屬尺寸防滑矽膠墊：'],
+ adB:['Extra Size {0} Feeding Bowl ({1})','加購 {0} 號替換食碗（{1}）'],
+ adP:['Extra Size {0} Anti-Slip Silicone Pad','加購 {0} 號防滑矽膠墊（依尺寸分規）'],
+ adCb:['Bundle deal: Add both Size {0} accessories together & save NTD {1} more!','雙加購優惠：同時加購 {0} 號食碗＋矽膠墊，再省 NTD {1}！'],
+ pBase:['Full Set','完整組'],
+ pNoEngr:['No laser engraving discount','免雷射刻字折抵'],
+ pAdd:['Extra Size {0} Feeding Bowl','加購 {0} 號替換食碗'],
+ pPad:['Extra Size {0} Silicone Pad','加購 {0} 號防滑矽膠墊'],
+ pCb:['Size {0} Add-on Bundle Discount','{0} 號配件雙加購優惠'],
+ pDisc:['Launch discount','限時折扣'],
+ pVc:['Voucher','優惠券'],
+ pShip:['Shipping fee','運費'],
+ pShipFree:['FREE (NTD 0)','免運費 (NTD 0)'],
+ pShipFreeShort:['Free shipping','免運費'],
+ pTot:['Total','合計'],
+ pPts:['Points on completion','完成後點數'],
+ bGuest:['Buy without account','免註冊直接購買'],
+ bMem:['Buy with account (earn points)','會員購買（累積點數）'],
+ errF:['Please fill in name, phone, county/city, district, and store name or street address.','請填寫姓名、手機、縣市、鄉鎮市區，以及超商門市名稱／店號或街道地址。'],
+ errL:['Please log in first.','請先登入。'],
+ ok:['Order placed: {0}','訂單已成立：{0}'],
+ ro:['Could not save (read-only access).','無法儲存（唯讀權限）。'],
+ tTrack:['Track your order','追蹤訂單'],
+ lOid:['Order ID','訂單編號'],
+ find:['Find','查詢'],
+ none:['No order found.','查無訂單。'],
+ cancel:['Cancel order','取消訂單'],
+ s_processing:['Processing','處理中'],
+ s_preparing:['Preparing to ship','準備出貨'],
+ s_shipping:['Out for delivery','配送中'],
+ s_completed:['Completed','已完成'],
+ s_cancelled:['Cancelled','已取消'],
+ tAcct:['Member account','會員帳號'],
+ lPw:['Password (6+ characters)','密碼（6 碼以上）'],
+ login:['Log in','登入'],
+ reg:['Register','註冊'],
+ logout:['Log out','登出'],
+ pts:['Points','點數'],
+ bad:['Wrong phone or password.','手機或密碼錯誤。'],
+ exist:['Phone already registered.','此手機已註冊。'],
+ hist:['Order history','訂單紀錄'],
+ aLogin:['Admin login','管理員登入'],
+ lCode:['Admin code','管理員代碼'],
+ aOrd:['Orders','訂單'],
+ aPrice:['Pricing & vouchers','價格與優惠券'],
+ aStat:['Analytics','統計'],
+ aSpec:['Bowl specs','碗規格'],
+ save:['Save','儲存'],
+ saved:['Saved','已儲存'],
+ xStd:['Standard Set price','標準組價格'],
+ xBes:['Bespoke 3D Set price','客製 3D 組價格'],
+ xEngrD:['Standard no-engraving discount (NTD)','標準款免刻字折抵金額（NTD）'],
+ xAdd:['Extra bowl add-on price','同尺寸碗加購價'],
+ xPad:['Silicone pad add-on price','同尺寸矽膠墊加購價'],
+ xCombo:['Add-on bundle discount','雙加購組合折扣'],
+ xHomeShip:['Home delivery surcharge (NTD)','宅配到府運費（NTD）'],
+ xDisc:['Discount %','折扣 %'],
+ xEnd:['Discount until (before)','折扣截止（此日前）'],
+ xPts:['NTD per point','每點金額'],
+ vNew:['Give voucher','發放優惠券'],
+ vCode:['Code','代碼'],
+ vType:['Type','類型'],
+ vPct:['% off','% 折扣'],
+ vAmt:['NTD off','NTD 折抵'],
+ vVal:['Value','數值'],
+ vFor:['Customer phone (optional)','客戶手機（選填）'],
+ vAdd:['Add','新增'],
+ vUsed:['used','已使用'],
+ rW:['Revenue, last 7 days','營收（近 7 天）'],
+ rM:['Revenue, this month','營收（本月）'],
+ rY:['Revenue, this year','營收（今年）'],
+ xVis:['Visitors today / 7d / 30d','訪客 今日／7日／30日'],
+ xRc:['Returning customers / all','回頭客／全部客戶'],
+ xRv:['Returning visitors','回訪訪客'],
+ xCnt:['Orders by status','各狀態訂單'],
+ oDet:['Details','明細'],
+ noo:['No orders yet.','尚無訂單。'],
+ nRedeem:['Redeem points','點數兌換'],
+ aRdm:['Redeem rules','兌換規則'],
+ rdmTitle:['Member Points & Redemption Rules','會員點數與兌換規則'],
+ rdmBal:['Available points','目前可用點數'],
+ rdmPaused:['Points redemption is currently paused by the store.','商店目前暫停點數兌換服務。'],
+ rdmActive:['Redemption active','點數兌換開放中'],
+ rdmNeedLogin:['Log in or register as a member to earn and redeem points.','請先登入或註冊會員，即可累積並兌換點數。'],
+ rdmGoLogin:['Log in / Register','前往登入／註冊'],
+ rdmGoRedeem:['Redeem points','前往兌換點數'],
+ rdmRuleEarn:['Earn 1 point for every NTD {0} spent on completed member orders.','會員訂單完成後，每消費 NTD {0} 可累積 1 點。'],
+ rdmRuleRate:['Flexible conversion: {0} pts = NTD {1} voucher (min {2} pts, step {3} pts{4}).','彈性折抵兌換：{0} 點 = NTD {1} 折價券（最低 {2} 點，每次增額 {3} 點{4}）。'],
+ rdmRuleMax:[', max NTD {0}/voucher','，單張上限 NTD {0}'],
+ rdmRuleExp:['Redeemed vouchers are valid for {0} days.','兌換之折價券有效期限為 {0} 天。'],
+ rdmRuleNoExp:['Redeemed vouchers do not expire.','兌換之折價券無使用期限。'],
+ rdmFlexT:['Flexible Points-to-Voucher Exchange','彈性點數換折價券'],
+ rdmFlexOff:['Flexible points exchange is currently disabled; choose from the reward catalog below.','目前未開放自由點數折抵，請由下方好禮目錄兌換。'],
+ rdmFlexInp:['Points to redeem','欲兌換點數'],
+ rdmFlexPrev:['{0} pts → NTD {1} personal voucher','{0} 點 → 兌換 NTD {1} 專屬折價券'],
+ rdmFlexBtn:['Convert to voucher','立即兌換折價券'],
+ rdmCatT:['Reward Catalog','點數好禮目錄'],
+ rdmCatEmpty:['No active rewards right now.','目前尚無可兌換的獎勵項目。'],
+ rdmBtn:['Redeem','立即兌換'],
+ rdmLack:['Need {0} more pts','還差 {0} 點'],
+ rdmTypeAmt:['NTD {0} Off Voucher','折抵 NTD {0} 優惠券'],
+ rdmTypePct:['{0}% Off Voucher','全單 {0}% 折扣券'],
+ rdmTypeGift:['Gift / Reward Item','實體好禮／加贈品'],
+ rdmHistT:['My Redemptions & Vouchers','我的兌換紀錄與折價券'],
+ rdmHistEmpty:['No redemptions yet.','尚無點數兌換紀錄。'],
+ rdmUseVc:['Use at checkout','立即套用結帳'],
+ rdmApplied:['Voucher {0} applied to checkout!','已套用折價券 {0} 至結帳頁！'],
+ rdmOkVc:['Redeemed! Voucher code: {0}','兌換成功！折價券代碼：{0}'],
+ rdmOkGift:['Redeemed! Gift claim code: {0}','兌換成功！好禮兌換編號：{0}'],
+ rdmErrPause:['Points redemption is currently paused.','目前暫停點數兌換。'],
+ rdmErrPts:['Not enough points.','會員點數不足。'],
+ rdmErrMin:['Minimum redemption is {0} pts.','最低兌換門檻為 {0} 點。'],
+ rdmErrStep:['Points must be a multiple of {0}.','兌換點數須為 {0} 的倍數。'],
+ rdmErrMax:['Exceeds maximum NTD {0} per voucher.','超出單張折價券最高折抵上限 NTD {0}。'],
+ rdmSt_issued:['Issued','已發放'],
+ rdmSt_pending:['Pending fulfillment','待處理／待出貨'],
+ rdmSt_fulfilled:['Fulfilled','已完成'],
+ rdmSt_cancelled:['Cancelled (refunded)','已取消（已退點）'],
+ rdmVcUsed:['Used','已使用'],
+ rdmVcExp:['Expired','已過期'],
+ rdmVcAvail:['Available','可使用'],
+ arRulesT:['Points Redemption Rules','點數兌換規則設定'],
+ arEn:['Enable points redemption program','啟用會員點數兌換功能'],
+ arFlexEn:['Allow flexible points-to-voucher conversion','開放彈性點數換算折價券'],
+ arPtsEarn:['Earning rule: NTD spent per 1 point','累積規則：每消費多少 NTD 贈送 1 點'],
+ arRatePts:['Exchange rate: Points required','兌換匯率：每多少點'],
+ arRateNtd:['Exchange rate: Equal to NTD','兌換匯率：折抵多少 NTD'],
+ arMin:['Minimum points to redeem','最低兌換點數門檻'],
+ arStep:['Redemption step / increment (pts)','每次兌換增額單位（點）'],
+ arMax:['Max NTD discount per voucher (0 = unlimited)','單張折價券折抵上限 NTD（0 為無上限）'],
+ arExp:['Voucher validity in days (0 = never expires)','折價券有效天數（0 為永久有效）'],
+ arNoteEn:['Custom policy note (English)','自訂兌換規範說明（英文）'],
+ arNoteZh:['Custom policy note (Traditional Chinese)','自訂兌換規範說明（繁體中文）'],
+ arCatT:['Reward Catalog Items','獎勵兌換項目管理'],
+ arAddT:['Add new reward item','新增兌換項目'],
+ arNameEn:['Reward name (EN)','項目名稱（英文）'],
+ arNameZh:['Reward name (繁中)','項目名稱（繁體中文）'],
+ arCost:['Points required','所需點數'],
+ arType:['Reward type','獎勵類型'],
+ arVal:['Discount value (NTD or %)','折扣數值（NTD 或 %，贈品可填價值）'],
+ arAddBtn:['Add reward','新增項目'],
+ arToggleOn:['Active','上架中'],
+ arToggleOff:['Hidden','已停用'],
+ arDel:['Delete','刪除'],
+ arAdjT:['Adjust Member Points','手動調整會員點數'],
+ arAdjPh:['Member phone','會員手機號碼'],
+ arAdjDelta:['Points (+/-)','增減點數（正數加點、負數扣點）'],
+ arAdjBtn:['Update points','更新點數'],
+ arAdjNoUser:['Member phone not found.','查無此註冊會員手機。'],
+ arLogT:['Redemption History','點數兌換紀錄'],
+ arNoLog:['No redemptions yet.','尚無兌換紀錄。']
+};
+
+const TW=[["臺北市", "Taipei City", "中正區 大同區 中山區 松山區 大安區 萬華區 信義區 士林區 北投區 內湖區 南港區 文山區"], ["新北市", "New Taipei City", "板橋區 三重區 中和區 永和區 新莊區 新店區 樹林區 鶯歌區 三峽區 淡水區 汐止區 瑞芳區 土城區 蘆洲區 五股區 泰山區 林口區 深坑區 石碇區 坪林區 三芝區 石門區 八里區 平溪區 雙溪區 貢寮區 金山區 萬里區 烏來區"], ["桃園市", "Taoyuan City", "桃園區 中壢區 平鎮區 八德區 楊梅區 蘆竹區 大溪區 龜山區 大園區 觀音區 新屋區 龍潭區 復興區"], ["臺中市", "Taichung City", "中區 東區 南區 西區 北區 北屯區 西屯區 南屯區 太平區 大里區 霧峰區 烏日區 豐原區 后里區 石岡區 東勢區 和平區 新社區 潭子區 大雅區 神岡區 大肚區 沙鹿區 龍井區 梧棲區 清水區 大甲區 外埔區 大安區"], ["臺南市", "Tainan City", "中西區 東區 南區 北區 安平區 安南區 永康區 歸仁區 新化區 左鎮區 玉井區 楠西區 南化區 仁德區 關廟區 龍崎區 官田區 麻豆區 佳里區 西港區 七股區 將軍區 學甲區 北門區 新營區 後壁區 白河區 東山區 六甲區 下營區 柳營區 鹽水區 善化區 大內區 山上區 新市區 安定區"], ["高雄市", "Kaohsiung City", "楠梓區 左營區 鼓山區 三民區 鹽埕區 前金區 新興區 苓雅區 前鎮區 旗津區 小港區 鳳山區 大寮區 鳥松區 林園區 仁武區 大樹區 大社區 岡山區 路竹區 橋頭區 梓官區 彌陀區 永安區 燕巢區 田寮區 阿蓮區 茄萣區 湖內區 旗山區 美濃區 內門區 杉林區 甲仙區 六龜區 茂林區 桃源區 那瑪夏區"], ["基隆市", "Keelung City", "仁愛區 信義區 中正區 中山區 安樂區 暖暖區 七堵區"], ["新竹市", "Hsinchu City", "東區 北區 香山區"], ["嘉義市", "Chiayi City", "東區 西區"], ["新竹縣", "Hsinchu County", "竹北市 竹東鎮 新埔鎮 關西鎮 湖口鄉 新豐鄉 芎林鄉 橫山鄉 北埔鄉 寶山鄉 峨眉鄉 尖石鄉 五峰鄉"], ["苗栗縣", "Miaoli County", "苗栗市 頭份市 苑裡鎮 通霄鎮 竹南鎮 後龍鎮 卓蘭鎮 大湖鄉 公館鄉 銅鑼鄉 南庄鄉 頭屋鄉 三義鄉 西湖鄉 造橋鄉 三灣鄉 獅潭鄉 泰安鄉"], ["彰化縣", "Changhua County", "彰化市 員林市 和美鎮 鹿港鎮 溪湖鎮 二林鎮 田中鎮 北斗鎮 花壇鄉 芬園鄉 大村鄉 永靖鄉 伸港鄉 線西鄉 福興鄉 秀水鄉 埔心鄉 埔鹽鄉 大城鄉 芳苑鄉 竹塘鄉 社頭鄉 二水鄉 田尾鄉 埤頭鄉 溪州鄉"], ["南投縣", "Nantou County", "南投市 埔里鎮 草屯鎮 竹山鎮 集集鎮 名間鄉 鹿谷鄉 中寮鄉 魚池鄉 國姓鄉 水里鄉 信義鄉 仁愛鄉"], ["雲林縣", "Yunlin County", "斗六市 斗南鎮 虎尾鎮 西螺鎮 土庫鎮 北港鎮 古坑鄉 大埤鄉 莿桐鄉 林內鄉 二崙鄉 崙背鄉 麥寮鄉 東勢鄉 褒忠鄉 臺西鄉 元長鄉 四湖鄉 口湖鄉 水林鄉"], ["嘉義縣", "Chiayi County", "太保市 朴子市 布袋鎮 大林鎮 民雄鄉 溪口鄉 新港鄉 六腳鄉 東石鄉 義竹鄉 鹿草鄉 水上鄉 中埔鄉 竹崎鄉 梅山鄉 番路鄉 大埔鄉 阿里山鄉"], ["屏東縣", "Pingtung County", "屏東市 潮州鎮 東港鎮 恆春鎮 萬丹鄉 長治鄉 麟洛鄉 九如鄉 里港鄉 鹽埔鄉 高樹鄉 萬巒鄉 內埔鄉 竹田鄉 新埤鄉 枋寮鄉 新園鄉 崁頂鄉 林邊鄉 南州鄉 佳冬鄉 琉球鄉 車城鄉 滿州鄉 枋山鄉 三地門鄉 霧臺鄉 瑪家鄉 泰武鄉 來義鄉 春日鄉 獅子鄉 牡丹鄉"], ["宜蘭縣", "Yilan County", "宜蘭市 羅東鎮 蘇澳鎮 頭城鎮 礁溪鄉 壯圍鄉 員山鄉 冬山鄉 五結鄉 三星鄉 大同鄉 南澳鄉"], ["花蓮縣", "Hualien County", "花蓮市 鳳林鎮 玉里鎮 新城鄉 吉安鄉 壽豐鄉 光復鄉 豐濱鄉 瑞穗鄉 富里鄉 秀林鄉 萬榮鄉 卓溪鄉"], ["臺東縣", "Taitung County", "臺東市 成功鎮 關山鎮 卑南鄉 大武鄉 太麻里鄉 東河鄉 長濱鄉 鹿野鄉 池上鄉 綠島鄉 延平鄉 海端鄉 達仁鄉 金峰鄉 蘭嶼鄉"], ["澎湖縣", "Penghu County", "馬公市 湖西鄉 白沙鄉 西嶼鄉 望安鄉 七美鄉"], ["金門縣", "Kinmen County", "金城鎮 金湖鎮 金沙鎮 金寧鄉 烈嶼鄉 烏坵鄉"], ["連江縣", "Lienchiang County", "南竿鄉 北竿鄉 莒光鄉 東引鄉"]];
+
+const SW1=[['cCream','#f5f2eb'],['cSand','#bfa996']];
+const SW2=[['cSlate','#2c333d'],['cSage','#5c7a6b']];
+
+let lang=localStorage.getItem('ntd_lang')||'en';
+const t=(k,...a)=>{let s=(I[k]||[k,k])[lang=='zh'?1:0];a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
+
+// [key, EN, ZH, skullType(0=std,1=wide/short,2=extreme flat), defaultH, defaultW]
+const BR=[
+ ['munchkin','Munchkin','曼赤肯貓',0,19,3],
+ ['singapura','Singapura','新加坡貓',0,22,3],
+ ['dsh','Domestic cat','米克斯／家貓',0,25,4],
+ ['siamese','Siamese','暹羅貓',0,27,4],
+ ['bsh','British Shorthair','英國短毛貓',1,30,5.5],
+ ['blh','British Longhair','英國長毛貓',1,30,5.5],
+ ['fold','Scottish Fold','蘇格蘭摺耳貓',1,26,4.5],
+ ['exotic','Exotic Shorthair','異國短毛貓',1,26,5],
+ ['persian','Persian (extreme flat face)','波斯貓（極端扁臉）',2,26,4.5],
+ ['bengal','Bengal','孟加拉貓',0,29,5],
+ ['ragdoll','Ragdoll','布偶貓',0,31,6],
+ ['mainecoon','Maine Coon','緬因貓',0,34,7.5],
+ ['norwegian','Norwegian Forest Cat','挪威森林貓',0,33,6.5],
+ ['savannah','Savannah','莎凡納貓',0,38,8]
+];
+
+const DEF={
+ prices:{std:890,bespoke:1290,noEngraveDisc:70,addin:150,pad:120,combo:20,homeShip:70},
+ discPct:10,
+ discEnd:'2027-01-01',
+ ptsPer:10,
+ specs:{
+  S:{h1:18,h2:23,D:13.5,f:6.5,b:10,tilt:15,dS:2.2,dD:2.6,vS:205,vD:249},
+  M:{h1:24,h2:31,D:15.5,f:9,b:13,tilt:15,dS:2.4,dD:2.8,vS:294,vD:353},
+  L:{h1:32,h2:41,D:17.5,f:11.5,b:17.5,tilt:20,dS:2.6,dD:3.1,vS:406,vD:482}
+ },
+ redeem:{
+  enabled:true,
+  flexEnabled:true,
+  ratePts:10,
+  rateNtd:10,
+  minPts:20,
+  stepPts:10,
+  maxNtd:300,
+  expireDays:60,
+  noteEn:'Points are awarded once member orders are completed. Redeemed vouchers apply to your own phone number and cannot be combined with another voucher on the same order.',
+  noteZh:'會員訂單完成後自動發放點數。兌換之折價券綁定本人手機號碼，每筆訂單限使用一張優惠券。',
+  items:[
+   {id:'rw1',en:'NTD 50 Off Voucher',zh:'NTD 50 折價券',pts:50,type:'amt',val:50,active:true},
+   {id:'rw2',en:'NTD 150 Off Voucher (Extra Bowl Value)',zh:'NTD 150 折價券（等值替換食碗）',pts:135,type:'amt',val:150,active:true},
+   {id:'rw3',en:'10% Off Next Order Voucher',zh:'下筆訂單 9 折優惠券',pts:120,type:'pct',val:10,active:true},
+   {id:'rw4',en:'Free Size-Matched Silicone Pad Gift',zh:'免費兌換專屬尺寸防滑矽膠墊',pts:100,type:'gift',val:120,active:true}
+  ]
+ }
+};
+
+const S={config:{},orders:{},users:{},vouchers:{},visits:{},redemptions:{}},LS='ntd_demo_v4';
+const cfg=()=>{const m=S.config.main||{},rm=m.redeem||{};return {...DEF,...m,prices:{...DEF.prices,...(m.prices||{})},redeem:{...DEF.redeem,...rm,items:Array.isArray(rm.items)?rm.items:DEF.redeem.items}}};
+const STS=['processing','preparing','shipping','completed'];
+let DB=null,me=localStorage.getItem('ntd_me')||'',adm=sessionStorage.getItem('ntd_adm')=='1',tab='buy',at='ord',trk=null;
+let lastAutoH=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const calcAutoH=h=>+clamp(h*.32,5.0,13.5).toFixed(1);
+const toast=m=>{const e=q('toast');e.textContent=m;e.hidden=false;setTimeout(()=>e.hidden=true,2800)};
+async function put(c,id,o,quiet){S[c][id]=o;if(DB){try{await DB.doc(c+'/'+id).set(o)}catch(e){if(!quiet)toast(t('ro'))}}else try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}rend()}
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const ymd=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},fm=n=>'NTD '+Number(n).toLocaleString('en-US'),fd=x=>new Date(x).toLocaleString(lang=='zh'?'zh-TW':'en-GB');
+
+function swR(){
+ [['sw1','c1',SW1],['sw2','c2',SW2]].forEach(([id,c,L])=>{
+  const cur=q(c).value;
+  q(id).innerHTML=L.map(x=>`<button type="button" data-sw="${c}|${x[1]}" class="${cur==x[1]?'sel':''}"><span class="dot" style="background:${x[1]}"></span>${t(x[0])}</button>`).join('');
+ });
+}
+const dsR=()=>{const sd=q('sd'),v=sd.value,c=TW[+q('sc').value];sd.innerHTML='<option value="">—</option>'+(q('sc').value!==''&&c?c[2].split(' ').map((d,i)=>`<option value="${i}">${d}</option>`).join(''):'');sd.value=v};
+const adrR=()=>{const sc=q('sc');if(sc.dataset.l==lang)return;const v=sc.value;sc.innerHTML='<option value="">—</option>'+TW.map((c,i)=>`<option value="${i}">${c[0]}${lang=='zh'?'':' · '+c[1]}</option>`).join('');sc.value=v;sc.dataset.l=lang;dsR()};
+const extN=()=>{const m=cfg().specs.M,a=m.tilt*Math.PI/180,f=x=>x.toFixed(2);return '<p class="m"><b>'+t('rExt',m.D,m.dS,m.tilt,f(m.dS*Math.cos(a)),f(m.D*Math.sin(a)),f(m.dS*Math.cos(a)+m.D*Math.sin(a)),f(m.D*Math.cos(a)))+'</b></p>'};
+
+function rec(){
+ const b=BR[+q('ibr').value]||BR[2];
+ const h=+q('ih').value||b[4],w=+q('iw').value||b[5],f=q('ifd').value,sk=b[3];
+ const outOfRange=(h<18||h>41||w<2.0||w>9.0);
+ const sh=h<24?0:h<32?1:2,sw=w<3.5?0:w<6.5?1:2;
+ const si=sk?(h<24?0:1):Math.max(sh,sw);
+ const size='SML'[si];
+
+ const reasons=[];
+ if(outOfRange) reasons.push(lang=='zh'?`體型數值超出標準 S–L（${h} cm / ${w} kg）`:`Out-of-standard size (${h} cm / ${w} kg)`);
+ if(q('isn').checked) reasons.push(lang=='zh'?'高齡／頸椎關節炎':'Senior / cervical-joint care');
+ if(q('imed').checked) reasons.push(lang=='zh'?'巨食道症／逆流／口腔下顎術後':'Megaesophagus / reflux / oral post-op');
+ if(q('ineu').checked) reasons.push(lang=='zh'?'極端扁臉／前庭失調／三腳貓平衡':'Extreme flat face / vestibular / tripod');
+ if(q('icco').checked) reasons.push(lang=='zh'?'客製化標準色以外配色':'Custom non-standard 3D-print color');
+ if(q('ibs').checked) reasons.push(lang=='zh'?'特殊碗身幾何／多貓專屬高度':'Custom shell geometry / multi-cat height');
+
+ const bes=reasons.length>0;
+ // Bowl depth strictly depends on (Size, FoodType) so all breeds of the same Size & FoodType get the exact same depth
+ const shallow=(f==='wet');
+ const sp=cfg().specs[size];
+
+ const autoH=calcAutoH(h),minH=+Math.max(5.0,autoH-1.5).toFixed(1),maxH=+Math.min(13.5,autoH+1.5).toFixed(1);
+ const hs=q('besh'),ts=q('best');
+ if(lastAutoH!==autoH){lastAutoH=autoH;hs.min=minH;hs.max=maxH;hs.value=autoH}
+ else{hs.min=minH;hs.max=maxH;hs.value=clamp(+hs.value||autoH,minH,maxH)}
+ const besH=+(+hs.value).toFixed(1),besTilt=+(+ts.value||11).toFixed(1);
+ const front=bes?besH:sp.f,tilt=bes?besTilt:sp.tilt;
+ const back=bes?+(front+sp.D*Math.sin(tilt*Math.PI/180)).toFixed(1):sp.b;
+ const diff=+(besH-autoH).toFixed(1),ergoOk=Math.abs(diff)<=.6;
+ const engrave=q('iengr').checked;
+
+ return {b,h,w,f,sk,size,outOfRange,reasons,bes,shallow,sp,depth:shallow?sp.dS:sp.dD,vol:shallow?sp.vS:sp.vD,autoH,minH,maxH,besH,besTilt,front,back,tilt,diff,ergoOk,engrave};
+}
+
+function price(o,ph){
+ const c=cfg(),P=c.prices;
+ const base=o.bes?P.bespoke:P.std;
+ // Bespoke orders are custom-manufactured per cat, so unchecking laser engraving unlocks COD but does NOT apply any discount
+ const engrDisc=(!o.bes && o.engrave===false)?(P.noEngraveDisc??70):0;
+ const ab=o.addin?P.addin:0;
+ const ap=o.pad?P.pad:0;
+ const cb=(ab&&ap)?P.combo:0;
+ const sub=Math.max(0,base-engrDisc+ab+ap-cb);
+ const disc=new Date()<new Date(c.discEnd)?Math.round(sub*c.discPct/100):0;
+ const aft=sub-disc;
+ const v=S.vouchers[(o.vc||'').toUpperCase()];
+ const ok=v&&!v.used&&(!v.phone||v.phone==ph)&&(!v.expiresAt||Date.now()<=v.expiresAt);
+ const vd=ok?(v.type=='pct'?Math.round(aft*v.value/100):Math.min(aft,+v.value)):0;
+ const shipFee=(o.shipMethod=='home')?(P.homeShip??70):0;
+ const merchTotal=aft-vd;
+ return {base,engrDisc,ab,ap,cb,disc,vd,ok,shipFee,total:merchTotal+shipFee,pts:Math.floor(merchTotal/c.ptsPer)};
+}
+
+const bt=r=>r.f=='dry'?'bdry':'bwet';
+
+function prodR(){
+ const P=cfg().prices;
+ q('pbtns').innerHTML=`<div><h3 style="margin:0 0 4px">${t('tProd')}</h3><div class="m">${t('prodSub')}</div></div><div style="text-align:right"><span class="tag">${t('std')} NTD ${P.std}</span> <span class="tag" style="background:#0f766e">${t('bes')} NTD ${P.bespoke}</span></div>`;
+}
+
+function recR(){
+ const r=rec(),s=r.sp,P=cfg().prices;
+
+ q('rngwarn').innerHTML=r.outOfRange?`<div class="pill-warn">${t('outRngWarn',r.h,r.w)}</div>`:'';
+ q('bespanel').hidden=!r.bes;
+ if(r.bes){
+  q('vbesh').textContent=r.besH.toFixed(1)+' cm';
+  q('vbest').textContent=r.besTilt.toFixed(1)+'°';
+  q('beshmin').textContent=r.minH.toFixed(1)+' cm';
+  q('beshmax').textContent=r.maxH.toFixed(1)+' cm';
+  q('beshideal').textContent=t('bResetH',r.autoH.toFixed(1));
+  q('besrst').textContent=t('bResetH',r.autoH.toFixed(1));
+  const bg=q('besbadge');
+  if(r.ergoOk){bg.className='ergo-badge ergo-ok';bg.textContent=t('ergoIdeal',r.h)}
+  else if(r.diff>0){bg.className='ergo-badge ergo-warn';bg.textContent=t('ergoHigh')}
+  else{bg.className='ergo-badge ergo-warn';bg.textContent=t('ergoLow')}
+ }
+
+ const customColOn=q('icco').checked;
+ q('custc1box').hidden=!customColOn;
+ q('custc2box').hidden=!customColOn;
+ if(!customColOn){
+  if(!SW1.some(x=>x[1]==q('c1').value))q('c1').value=SW1[0][1];
+  if(!SW2.some(x=>x[1]==q('c2').value))q('c2').value=SW2[0][1];
+ }else{
+  q('c1').value=q('c1cust').value;
+  q('c2').value=q('c2cust').value;
+ }
+
+ q('aicolnote').innerHTML=`<b>${t('aiColTitle')}</b><br>${t('aiColBody')}`;
+ q('cpadnote').innerHTML=t('cPadSized',r.size);
+
+ // Laser engraving subtitle & COD lock notice (Bespoke vs Standard)
+ const dAmt=P.noEngraveDisc??70;
+ q('lengrsub').textContent=r.bes?t('lEngrSubBes',P.bespoke):t('lEngrSubStd',dAmt);
+ q('engrfields').hidden=!r.engrave;
+ q('engrnote').innerHTML=r.engrave
+  ?`<div class="pill-lock">${t('engrOnBadge')}</div>`
+  :`<div class="pill-ok">${r.bes?t('engrOffBadgeBes',P.bespoke):t('engrOffBadgeStd',dAmt)}</div>`;
+
+ // Shipping method toggle (7-ELEVEN / FamilyMart free shipping vs Home Delivery +NTD 70)
+ const homeFee=P.homeShip??70;
+ const shipSel=q('sship');
+ if(shipSel&&shipSel.options[2])shipSel.options[2].textContent=t('shipHome',homeFee);
+ const dnEl=q('cship').querySelector('[data-i="dn"]');
+ if(dnEl)dnEl.textContent=t('dn',homeFee);
+ const shipMethod=shipSel.value;
+ const isCvs=(shipMethod=='711'||shipMethod=='familymart');
+ q('cvsbox').hidden=!isCvs;
+ q('homebox').hidden=isCvs;
+ q('shipfeenote').innerHTML=isCvs
+  ?`<div class="pill-ok">${t('shipFreeBadge')}</div>`
+  :`<div class="pill-warn">${t('shipHomeBadge',homeFee)}</div>`;
+
+ // Payment options synced with engraving & shipping method
+ const spay=q('spay'),prevPay=spay.value;
+ if(r.engrave){
+  spay.innerHTML=`<option value="PREPAID">${t('payPre')}</option><option value="COD" disabled>${t('payCodLocked')}</option>`;
+  spay.value='PREPAID';
+  q('paylocknote').innerHTML=`<div class="pill-lock">${r.bes?t('payLockMsgBes',P.bespoke):t('payLockMsgStd',dAmt)}</div>`;
+ }else{
+  spay.innerHTML=`<option value="COD">${t('payCod')}</option><option value="PREPAID">${t('payPre')}</option>`;
+  spay.value=(prevPay=='PREPAID')?'PREPAID':'COD';
+  q('paylocknote').innerHTML=`<div class="pill-ok">${t('payUnlockMsg')}</div>`;
+ }
+
+ // Independent 3D Cat & Instruction Callout Box toggles
+ const bcat=q('bcat');
+ bcat.textContent=t(showCat?'bCatOn':'bCatOff');
+ bcat.classList.toggle('on',showCat);
+ bcat.classList.toggle('off-state',!showCat);
+
+ const bergo=q('bergo');
+ bergo.textContent=t(showErgo?'bErgoOn':'bErgoOff');
+ bergo.classList.toggle('on',showErgo);
+ bergo.classList.toggle('off-state',!showErgo);
+
+ // Bottom legend pills follow showErgo so turning Guides OFF clears ALL text boxes in 3D view
+ q('vlegbar').hidden=!showErgo;
+ q('vleg').textContent=t('vLeg');
+ q('vcatstat').textContent=t('vCatStat',lang=='zh'?r.b[2]:r.b[1],r.h,r.w);
+ q('vcatstat').hidden=!showCat;
+ window._annoText={
+  annoNeck:[t('annoNeck'),t('annoNeckSub')],
+  annoLip:[t('annoLip'),t('annoLipSub')],
+  annoWhisker:[t('annoWhisker'),t('annoWhiskerSub')],
+  annoMoat:[t('annoMoat'),t('annoMoatSub')]
+ };
+
+ // Add-on upsell labels in Step 5
+ const altType=r.f=='wet'?'bdry':'bwet';
+ q('adintro').innerHTML=t('adIntro',r.size);
+ q('lbl_add_bowl').textContent=t('adB',r.size,t(altType));
+ q('prc_add_bowl').textContent='+ '+fm(P.addin);
+ q('lbl_add_pad').textContent=t('adP',r.size);
+ q('prc_add_pad').textContent='+ '+fm(P.pad);
+ q('adcb_note').textContent=t('adCb',r.size,P.combo);
+
+ const besReasonHtml=r.bes?`<div class="pill-warn" style="display:block;margin-top:6px"><b>${t('rBes')}</b><br>• ${r.reasons.join('<br>• ')}</div>`:'';
+ q('rec').innerHTML=`<h3 style="color:var(--ac)">${t(bt(r))} · Size ${r.size} · ${t(r.shallow?'dSh':'dDp')}${r.bes?' · '+t('bes'):''}</h3><table>${[['sOpen',s.D+' cm'],['sFront',r.front.toFixed(1)+' cm'],['sBack',r.back.toFixed(1)+' cm'],['sTilt',(r.bes?r.besTilt.toFixed(1):s.tilt)+'°'],['sDepth',r.depth+' cm'],['sVol','~'+r.vol+' ml'],['sRng',s.h1+'–'+s.h2+' cm']].map(x=>`<tr><td>${t(x[0])}</td><td><b>${x[1]}</b></td></tr>`).join('')}</table><p class="m">${t(r.sk?'rSk':'rStd')} ${t(r.shallow?'rSh':'rDp')}</p>${besReasonHtml}${r.sk==2&&!r.bes?extN():''}`;
+
+ const sp2={D:s.D,d:r.depth,tilt:r.tilt,front:r.front,catH:r.h,catW:r.w,breedKey:r.b[0],food:r.f,ergoOk:r.bes?r.ergoOk:true};
+ const kk=JSON.stringify({...sp2,showCat,showErgo,engrave:r.engrave,nm:q('nm').value,el:q('el').value,c1:q('c1').value,c2:q('c2').value});
+ window.SPEC=sp2;
+ if(window._k!=kk){window._k=kk;build()}
+}
+
+function shipLabel(code){
+ if(code=='711')return lang=='zh'?'7-ELEVEN 超商取貨':'7-ELEVEN Pickup';
+ if(code=='familymart')return lang=='zh'?'FamilyMart 全家超商取貨':'FamilyMart Pickup';
+ return lang=='zh'?'宅配到府':'Home Delivery';
+}
+
+function sumR(){
+ const r=rec();
+ const addBowl=q('add_bowl').checked,addPad=q('add_pad').checked;
+ const shipMethod=q('sship').value;
+ const p=price({bes:r.bes,engrave:r.engrave,addin:addBowl,pad:addPad,shipMethod,vc:q('sv').value},q('sp').value.trim());
+ const R=(a,b)=>`<tr><td>${a}</td><td style="text-align:right">${b}</td></tr>`;
+ const bl=`${t('pBase')} Size ${r.size} · ${t(bt(r))}${r.bes?' ('+t('bes')+' · '+r.front.toFixed(1)+'cm / '+r.tilt.toFixed(1)+'°)':''}`;
+ const shipValHtml=p.shipFee>0?`+ ${fm(p.shipFee)}`:`<span style="color:var(--ok);font-weight:600">${t('pShipFree')}</span>`;
+ q('sum').innerHTML='<table>'
+  +R(bl,fm(p.base))
+  +(p.engrDisc?R(t('pNoEngr'),'− '+fm(p.engrDisc)):'')
+  +(p.ab?R(t('pAdd',r.size),'+ '+fm(p.ab)):'')
+  +(p.ap?R(t('pPad',r.size),'+ '+fm(p.ap)):'')
+  +(p.cb?R(t('pCb',r.size),'− '+fm(p.cb)):'')
+  +(p.disc?R(t('pDisc')+' '+cfg().discPct+'%','− '+fm(p.disc)):'')
+  +(p.vd?R(t('pVc'),'− '+fm(p.vd)):'')
+  +R(`${t('pShip')} (${shipLabel(shipMethod)})`,shipValHtml)
+  +R('<b>'+t('pTot')+'</b>','<span class="tot">'+fm(p.total)+'</span>')
+  +R(t('lPay'),`<b>${q('spay').value=='COD'?t('payCod'):t('payPre')}</b>`)
+  +R(t('pPts'),'+'+p.pts)
+  +'</table>';
+}
+
+async function buy(mem){
+ const nm=q('sn').value.trim(),ph=q('sp').value.trim(),ci=q('sc').value,di=q('sd').value;
+ const shipMethod=q('sship').value,isCvs=(shipMethod=='711'||shipMethod=='familymart');
+ const locDetail=isCvs?q('sstore').value.trim():q('sa').value.trim();
+ if(!nm||!/^\+?\d{8,15}$/.test(ph)||ci===''||di===''||!locDetail)return toast(t('errF'));
+ if(mem&&!me){go2('acct');return toast(t('errL'))}
+
+ const r=rec(),payMode=r.engrave?'PREPAID':q('spay').value;
+ const addBowl=q('add_bowl').checked,addPad=q('add_pad').checked;
+ const o={bes:r.bes,engrave:r.engrave,addin:addBowl,pad:addPad,shipMethod,vc:q('sv').value.trim()},p=price(o,ph);
+ const id='NT'+Date.now().toString(36).toUpperCase().slice(-6)+Math.random().toString(36).slice(2,4).toUpperCase(),c=TW[+ci];
+ const altType=r.f=='wet'?'dry':'wet';
+ const fullAddr=isCvs
+  ?`[${shipLabel(shipMethod)}] ${c[0]}${c[2].split(' ')[+di]} · ${locDetail}`
+  :`Taiwan ${c[0]}${c[2].split(' ')[+di]}${locDetail}`;
+
+ await put('orders',id,{
+  id,phone:mem?me:ph,cphone:ph,name:nm,
+  shipMethod,shipFee:p.shipFee,cvsStore:isCvs?locDetail:'',
+  addr:fullAddr,
+  pay:payMode,note:q('so').value,member:!!mem,
+  prod:'set',size:r.size,bes:r.bes,besReasons:r.reasons,besH:r.bes?r.front:0,besTilt:r.bes?r.tilt:0,
+  type:r.f,depth:r.depth,
+  addin:!!addBowl,addinType:addBowl?altType:'',addinSize:addBowl?r.size:'',
+  pad:!!addPad,padSize:addPad?r.size:'',
+  engrave:r.engrave,engrDisc:p.engrDisc,
+  vc:p.ok?o.vc.toUpperCase():'',
+  cols:[q('c1').value,q('c2').value],
+  pet:r.engrave?(q('el').value+' '+q('nm').value).trim():'',
+  total:p.total,pts:p.pts,status:'processing',created:Date.now(),log:[['processing',Date.now()]]
+ });
+ if(p.ok){const v=S.vouchers[o.vc.toUpperCase()];await put('vouchers',v.code,{...v,used:true},1)}
+ toast(t('ok',id));trk={id,ph};q('to').value=id;q('tp').value=ph;go2('track');
+}
+
+async function setSt(id,s){
+ const o=S.orders[id];if(!o||o.status==s)return;
+ const n={...o,status:s,log:[...(o.log||[]),[s,Date.now()]]};
+ if(s=='completed'&&o.member&&!o.paid){const u=S.users[o.phone];if(u){n.paid=1;await put('users',u.phone,{...u,points:(u.points||0)+o.pts})}}
+ await put('orders',id,n);
+}
+
+const stepsH=o=>o.status=='cancelled'?`<span class="tag x">${t('s_cancelled')}</span>`:`<div class="st">${STS.map(s=>`<span class="${STS.indexOf(s)<=STS.indexOf(o.status)?'a':''}">${t('s_'+s)}</span>`).join('')}</div>`;
+const ordH=o=>{
+ const addTxt=o.addin?` · +Size ${esc(o.addinSize||o.size)} ${t('pAdd',o.addinSize||o.size)}`:'';
+ const padTxt=o.pad?` · +Size ${esc(o.padSize||o.size)} ${t('pPad',o.padSize||o.size)}`:'';
+ const engrTxt=o.engrave===false?(o.bes?' · No engraving':` · No engraving (−NTD ${o.engrDisc||70})`):(o.pet?` · Laser: ${esc(o.pet)}`:'');
+ const payTxt=o.pay=='COD'?'COD':'Prepaid Online';
+ const shipFeeTag=o.shipFee!=null?(o.shipFee>0?` (+${fm(o.shipFee)})`:` (${t('pShipFreeShort')})`):((o.shipMethod=='711'||o.shipMethod=='familymart')?` (${t('pShipFreeShort')})`:'');
+ const shipTxt=shipLabel(o.shipMethod||'home')+shipFeeTag;
+ return `<div style="border-top:1px solid var(--bd);padding:8px 0"><b>${esc(o.id)}</b> <span class="m">${fd(o.created)} · ${shipTxt} · ${payTxt}</span> ${stepsH(o)}<div class="m">Size ${esc(o.size)}${o.bes?' · '+t('bes')+(o.besH?' ('+o.besH+'cm/'+o.besTilt+'°)':''):''} · ${t(o.type=='wet'?'bwet':'bdry')}${engrTxt}${addTxt}${padTxt} · <b>${fm(o.total)}</b></div><div class="m">${esc(o.addr)}</div>${o.status=='processing'?`<button class="d" data-cx="${esc(o.id)}">${t('cancel')}</button>`:''}</div>`;
+};
+
+function trkR(){let L=[];if(me)L=Object.values(S.orders).filter(o=>o.phone==me);else if(trk){const o=S.orders[(trk.id||'').toUpperCase()];if(o&&o.cphone==trk.ph)L=[o]}if(trk&&me){const o=S.orders[(trk.id||'').toUpperCase()];if(o&&o.cphone==trk.ph&&!L.includes(o))L.push(o)}L.sort((a,b)=>b.created-a.created);q('tres').innerHTML=L.length?L.map(ordH).join(''):'<p class="m">'+t('none')+'</p>'}
+function acctR(){const u=S.users[me],k=(me&&u?'i':'o')+lang;if(k[0]=='o'&&q('acct').dataset.k==k)return;q('acct').dataset.k=k;if(me&&u){q('acct').innerHTML=`<p><b>${esc(me)}</b></p><p class="tot">${t('pts')}: ${u.points||0}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p" data-tab="redeem">${t('rdmGoRedeem')}</button><button id="lo">${t('logout')}</button></div>`;q('ahist').innerHTML='<h3>'+t('hist')+'</h3>'+(Object.values(S.orders).filter(o=>o.phone==me).sort((a,b)=>b.created-a.created).map(ordH).join('')||'<p class="m">'+t('noo')+'</p>')}else{q('acct').innerHTML=`<label>${t('lPh')}</label><input id="up" inputmode="tel"><label>${t('lPw')}</label><input id="upw" type="password"><div style="display:flex;gap:8px"><button class="p" id="li">${t('login')}</button><button id="rg">${t('reg')}</button></div>`;q('ahist').innerHTML=''}}
+const bars=d=>{const m=Math.max(1,...d.map(x=>x[1]));return `<svg viewBox="0 0 330 ${d.length*28}" width="100%">`+d.map((x,i)=>`<text x="0" y="${i*28+17}" font-size="12" fill="currentColor">${esc(x[0])}</text><rect x="125" y="${i*28+5}" width="${x[1]/m*170}" height="16" rx="3" fill="${x[2]}"/><text x="${130+x[1]/m*170}" y="${i*28+17}" font-size="12" fill="currentColor">${x[1]}</text>`).join('')+'</svg>'};
+
+
+let flexInputVal='';
+function calcFlexNtd(pts,rm){
+ const rp=Math.max(1,+rm.ratePts||10),rn=Math.max(1,+rm.rateNtd||10);
+ return Math.floor((pts/rp)*rn);
+}
+function updFlexPrev(){
+ const el=q('flexPrev'),inp=q('flexPts');
+ if(!el||!inp)return;
+ const rm=cfg().redeem,pts=Math.max(0,Math.floor(+inp.value||0));
+ flexInputVal=inp.value;
+ const ntd=calcFlexNtd(pts,rm);
+ el.textContent=t('rdmFlexPrev',pts,ntd);
+}
+function rdmR(){
+ const c=cfg(),rm=c.redeem,u=me&&S.users[me]?S.users[me]:null,pts=u?(u.points||0):0;
+ const maxStr=rm.maxNtd>0?t('rdmRuleMax',rm.maxNtd):'';
+ const expStr=rm.expireDays>0?t('rdmRuleExp',rm.expireDays):t('rdmRuleNoExp');
+ const custNote=lang=='zh'?rm.noteZh:rm.noteEn;
+ const rulesHtml=`<div class="rdm-rules"><div>• ${t('rdmRuleEarn',c.ptsPer)}</div>${rm.flexEnabled?`<div>• ${t('rdmRuleRate',rm.ratePts,rm.rateNtd,rm.minPts,rm.stepPts,maxStr)}</div>`:''}<div>• ${expStr}</div>${custNote?`<div class="m" style="margin-top:4px">${esc(custNote)}</div>`:''}</div>`;
+
+ if(u){
+  q('rdm-bal').innerHTML=`<h3>${t('rdmTitle')}</h3><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><div class="m">${esc(me)} · ${t('rdmBal')}</div><div class="rdm-pts">${pts.toLocaleString('en-US')} <span style="font-size:14px;font-weight:600">pts</span></div></div><span class="tag ${rm.enabled?'':'x'}">${t(rm.enabled?'rdmActive':'rdmPaused')}</span></div>${rulesHtml}`;
+ }else{
+  q('rdm-bal').innerHTML=`<h3>${t('rdmTitle')}</h3><div class="pill-warn" style="display:block">${t('rdmNeedLogin')}</div><div style="margin-top:8px"><button class="p" data-tab="acct">${t('rdmGoLogin')}</button></div>${rulesHtml}`;
+ }
+
+ const fpFocus=document.activeElement&&document.activeElement.id=='flexPts';
+ if(!fpFocus){
+  if(!rm.enabled){
+   q('rdm-flex').innerHTML=`<h3>${t('rdmFlexT')}</h3><div class="pill-lock">${t('rdmPaused')}</div>`;
+  }else if(!rm.flexEnabled){
+   q('rdm-flex').innerHTML=`<h3>${t('rdmFlexT')}</h3><p class="m">${t('rdmFlexOff')}</p>`;
+  }else{
+   const defVal=flexInputVal!==''?flexInputVal:String(Math.max(rm.minPts,rm.stepPts));
+   const ntd=calcFlexNtd(Math.floor(+defVal||0),rm);
+   q('rdm-flex').innerHTML=`<h3>${t('rdmFlexT')}</h3><label>${t('rdmFlexInp')} (min ${rm.minPts}, step ${rm.stepPts})</label><input id="flexPts" type="number" min="${rm.minPts}" step="${rm.stepPts}" value="${esc(defVal)}"><div class="rdm-flex-prev" id="flexPrev">${t('rdmFlexPrev',Math.floor(+defVal||0),ntd)}</div><button class="p" id="bFlexRdm"${!u||pts<rm.minPts?' disabled':''}>${t('rdmFlexBtn')}</button>`;
+  }
+ }
+
+ const activeItems=(rm.items||[]).filter(it=>it.active!==false);
+ q('rdm-cat').innerHTML=`<h3>${t('rdmCatT')}</h3>`+(activeItems.length
+  ?`<div class="rdm-grid">${activeItems.map(it=>{
+   const nm=lang=='zh'?(it.zh||it.en):(it.en||it.zh);
+   const badge=it.type=='amt'?t('rdmTypeAmt',it.val):it.type=='pct'?t('rdmTypePct',it.val):t('rdmTypeGift');
+   const can=rm.enabled&&!!u&&pts>=it.pts;
+   const lack=u&&pts<it.pts?`<span class="m">${t('rdmLack',it.pts-pts)}</span>`:'';
+   return `<div class="rdm-card"><div><span class="tag" style="margin-bottom:6px">${esc(badge)}</span><h4>${esc(nm)}</h4></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px"><b>${it.pts} pts</b><div style="display:flex;align-items:center;gap:6px">${lack}<button class="${can?'p':''}" data-rdm-item="${esc(it.id)}"${can?'':' disabled'}>${t('rdmBtn')}</button></div></div></div>`;
+  }).join('')}</div>`
+  :`<p class="m">${t('rdmCatEmpty')}</p>`);
+
+ const myLogs=u?Object.values(S.redemptions||{}).filter(x=>x.phone==me).sort((a,b)=>b.created-a.created):[];
+ q('rdm-hist').innerHTML=`<h3>${t('rdmHistT')}</h3>`+(myLogs.length
+  ?myLogs.map(x=>{
+   const vc=x.code&&S.vouchers[x.code]?S.vouchers[x.code]:null;
+   const exp=vc&&vc.expiresAt&&Date.now()>vc.expiresAt;
+   const vcState=vc?(vc.used?t('rdmVcUsed'):exp?t('rdmVcExp'):t('rdmVcAvail')):'';
+   const canUse=vc&&!vc.used&&!exp&&x.status!='cancelled';
+   const stTag=x.status=='cancelled'?`<span class="tag x">${t('rdmSt_cancelled')}</span>`:`<span class="tag" style="background:${x.status=='fulfilled'||(vc&&vc.used)?'#64748b':'var(--ok)'}">${vc?vcState:t('rdmSt_'+x.status)}</span>`;
+   const rName=lang=='zh'?(x.nameZh||x.nameEn||x.name):(x.nameEn||x.nameZh||x.name);
+   return `<div style="border-top:1px solid var(--bd);padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b>${esc(rName)}</b> <span class="m">−${x.pts} pts · ${fd(x.created)}</span><div style="margin-top:4px">${x.code?`<span class="rdm-code">${esc(x.code)}</span> `:''}${stTag}${vc&&vc.expiresAt?` <span class="m">(${ymd(vc.expiresAt)})</span>`:''}</div></div>${canUse?`<button class="p mini-btn" data-use-vc="${esc(x.code)}">${t('rdmUseVc')}</button>`:''}</div>`;
+  }).join('')
+  :`<p class="m">${t('rdmHistEmpty')}</p>`);
+}
+
+async function doFlexRedeem(){
+ const rm=cfg().redeem;
+ if(!rm.enabled||!rm.flexEnabled)return toast(t('rdmErrPause'));
+ const u=me&&S.users[me]?S.users[me]:null;
+ if(!u){go2('acct');return toast(t('errL'))}
+ const pts=Math.floor(+(q('flexPts')?q('flexPts').value:0));
+ if(!pts||pts<rm.minPts)return toast(t('rdmErrMin',rm.minPts));
+ if(rm.stepPts>1&&pts%rm.stepPts!==0)return toast(t('rdmErrStep',rm.stepPts));
+ if((u.points||0)<pts)return toast(t('rdmErrPts'));
+ const ntd=calcFlexNtd(pts,rm);
+ if(ntd<=0)return toast(t('rdmErrMin',rm.minPts));
+ if(rm.maxNtd>0&&ntd>rm.maxNtd)return toast(t('rdmErrMax',rm.maxNtd));
+ const code='PTS'+Date.now().toString(36).toUpperCase().slice(-4)+Math.random().toString(36).slice(2,5).toUpperCase();
+ const rid='RD'+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,4).toUpperCase();
+ const expAt=rm.expireDays>0?Date.now()+rm.expireDays*864e5:0;
+ await put('users',me,{...u,points:(u.points||0)-pts},1);
+ await put('vouchers',code,{code,type:'amt',value:ntd,phone:me,used:false,fromRedeem:rid,expiresAt:expAt},1);
+ await put('redemptions',rid,{id:rid,phone:me,itemId:'flex',nameEn:`NTD ${ntd} Voucher (${pts} pts)`,nameZh:`NTD ${ntd} 折價券（${pts} 點）`,type:'amt',val:ntd,pts,code,status:'issued',created:Date.now()});
+ toast(t('rdmOkVc',code));
+}
+
+async function doItemRedeem(itemId){
+ const rm=cfg().redeem;
+ if(!rm.enabled)return toast(t('rdmErrPause'));
+ const u=me&&S.users[me]?S.users[me]:null;
+ if(!u){go2('acct');return toast(t('errL'))}
+ const it=(rm.items||[]).find(x=>x.id==itemId&&x.active!==false);
+ if(!it)return;
+ if((u.points||0)<it.pts)return toast(t('rdmErrPts'));
+ const rid='RD'+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,4).toUpperCase();
+ await put('users',me,{...u,points:(u.points||0)-it.pts},1);
+ if(it.type=='amt'||it.type=='pct'){
+  const code='RWD'+Date.now().toString(36).toUpperCase().slice(-4)+Math.random().toString(36).slice(2,5).toUpperCase();
+  const expAt=rm.expireDays>0?Date.now()+rm.expireDays*864e5:0;
+  await put('vouchers',code,{code,type:it.type,value:+it.val,phone:me,used:false,fromRedeem:rid,expiresAt:expAt},1);
+  await put('redemptions',rid,{id:rid,phone:me,itemId:it.id,nameEn:it.en,nameZh:it.zh,type:it.type,val:+it.val,pts:it.pts,code,status:'issued',created:Date.now()});
+  toast(t('rdmOkVc',code));
+ }else{
+  const code='GFT'+Date.now().toString(36).toUpperCase().slice(-4)+Math.random().toString(36).slice(2,5).toUpperCase();
+  await put('redemptions',rid,{id:rid,phone:me,itemId:it.id,nameEn:it.en,nameZh:it.zh,type:'gift',val:+it.val||0,pts:it.pts,code,status:'pending',created:Date.now()});
+  toast(t('rdmOkGift',code));
+ }
+}
+
+async function setRdmSt(id,s){
+ const r=(S.redemptions||{})[id];if(!r||r.status==s)return;
+ const n={...r,status:s};
+ if(s=='cancelled'&&!r.refunded){
+  n.refunded=true;
+  const u=S.users[r.phone];
+  if(u)await put('users',u.phone,{...u,points:(u.points||0)+r.pts},1);
+  if(r.code&&S.vouchers[r.code]&&!S.vouchers[r.code].used){
+   await put('vouchers',r.code,{...S.vouchers[r.code],used:true},1);
+  }
+ }
+ await put('redemptions',id,n);
+}
+
+function rdmAdmSubR(){
+ const catEl=q('ar_catlist'),logEl=q('ar_loglist');
+ const rm=cfg().redeem;
+ if(catEl){
+  const L=rm.items||[];
+  catEl.innerHTML=L.length?`<table><tr><th>${t('arNameEn')} / ${t('arNameZh')}</th><th>${t('arCost')}</th><th>${t('arType')}</th><th></th></tr>${L.map(it=>`<tr><td><b>${esc(it.en)}</b><div class="m">${esc(it.zh)}</div></td><td>${it.pts} pts</td><td class="m">${it.type=='amt'?fm(it.val):it.type=='pct'?it.val+'%':'Gift'}</td><td style="white-space:nowrap"><button class="mini-btn ${it.active!==false?'p':''}" data-tog-ri="${esc(it.id)}">${t(it.active!==false?'arToggleOn':'arToggleOff')}</button> <button class="mini-btn d" data-del-ri="${esc(it.id)}">${t('arDel')}</button></td></tr>`).join('')}</table>`:`<p class="m">${t('rdmCatEmpty')}</p>`;
+ }
+ if(logEl){
+  const f=document.activeElement;if(f&&f.tagName=='SELECT'&&logEl.contains(f))return;
+  const L=Object.values(S.redemptions||{}).sort((a,b)=>b.created-a.created);
+  logEl.innerHTML=L.length?`<table><tr><th>ID</th><th>${t('lPh')}</th><th>${t('oDet')}</th><th>${t('pts')}</th><th></th></tr>${L.map(r=>`<tr><td><b>${esc(r.id)}</b><div class="m">${fd(r.created)}</div></td><td>${esc(r.phone)}</td><td class="m">${esc(r.nameEn||r.nameZh)}<br><span class="rdm-code">${esc(r.code||'—')}</span></td><td>−${r.pts}</td><td><select data-rst="${esc(r.id)}">${['issued','pending','fulfilled','cancelled'].map(s=>`<option value="${s}"${s==r.status?' selected':''}>${t('rdmSt_'+s)}</option>`).join('')}</select></td></tr>`).join('')}</table>`:`<p class="m">${t('arNoLog')}</p>`;
+ }
+}
+
+function admR(){
+ const A=q('at');if(!adm)return;
+ const O=Object.values(S.orders).sort((a,b)=>b.created-a.created);
+ if(at=='ord'){
+  const f=document.activeElement;if(f&&f.tagName=='SELECT'&&A.contains(f))return;
+  A.innerHTML=`<div class="c full sc"><table><tr><th>ID</th><th>${t('lNm')}</th><th>${t('oDet')}</th><th>${t('pTot')}</th><th></th></tr>${O.map(o=>`<tr><td><b>${esc(o.id)}</b><div class="m">${fd(o.created)}</div></td><td>${esc(o.name)}<div class="m">${esc(o.cphone)}${o.member?' ★':''}</div></td><td class="m">Size ${esc(o.size)}${o.bes?' · Bespoke'+(o.besH?'('+o.besH+'cm/'+o.besTilt+'°)':''):''} · ${esc(o.type)}${o.engrave===false?' · No-Engrave':' · Laser:'+esc(o.pet)}${o.addin?' · +Size '+(o.addinSize||o.size)+' bowl':''}${o.pad?' · +Size '+(o.padSize||o.size)+' pad':''}<br><b>[${shipLabel(o.shipMethod||'home')}${o.shipFee!=null?(o.shipFee>0?' +'+fm(o.shipFee):' · '+t('pShipFreeShort')):((o.shipMethod=='711'||o.shipMethod=='familymart')?' · '+t('pShipFreeShort'):'')}]</b> ${esc(o.addr)} · <b>${esc(o.pay||'COD')}</b>${o.note?'<br>'+esc(o.note):''}</td><td>${fm(o.total)}</td><td><select data-st="${esc(o.id)}">${[...STS,'cancelled'].map(s=>`<option value="${s}"${s==o.status?' selected':''}>${t('s_'+s)}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td>'+t('noo')+'</td></tr>'}</table></div>`;
+ }
+ if(at=='sta'){
+  const live=O.filter(o=>o.status!='cancelled'),now=Date.now(),sum=ms=>live.filter(o=>now-o.created<ms).reduce((a,o)=>a+o.total,0),yr=new Date().getFullYear(),V=Object.values(S.visits),td=ymd(now),vc=d=>new Set(V.filter(v=>now-new Date(v.day)<d*864e5+864e5).map(v=>v.vid)).size,byP={};live.forEach(o=>byP[o.cphone]=(byP[o.cphone]||0)+1);const ph=Object.keys(byP),rc=ph.filter(p=>byP[p]>1).length,vd={};V.forEach(v=>(vd[v.vid]=vd[v.vid]||new Set()).add(v.day));const rv=Object.values(vd).filter(s=>s.size>1).length;
+  A.innerHTML=`<div class="c"><h3>${t('xCnt')}</h3>${bars([...STS,'cancelled'].map((s,i)=>[t('s_'+s),O.filter(o=>o.status==s).length,['#e0a030','#3f9aa6','#4a7bd0','#3aa860','#c0392b'][i]]))}</div><div class="c"><table>${[['rW',fm(sum(7*864e5))],['rM',fm(live.filter(o=>ymd(o.created).slice(0,7)==ymd(now).slice(0,7)).reduce((a,o)=>a+o.total,0))],['rY',fm(live.filter(o=>new Date(o.created).getFullYear()==yr).reduce((a,o)=>a+o.total,0))],['xVis',V.filter(v=>v.day==td).length+' / '+vc(7)+' / '+vc(30)],['xRc',rc+' / '+ph.length],['xRv',rv]].map(x=>`<tr><td>${t(x[0])}</td><td><b>${x[1]}</b></td></tr>`).join('')}</table></div>`;
+ }
+ if(at=='rdm')rdmAdmSubR();
+}
+
+function fillAdm(){
+ const A=q('at'),c=cfg();
+ if(at=='prc'){
+  A.innerHTML=`<div class="c">${[['xStd','std',c.prices.std],['xBes','bes',c.prices.bespoke],['xEngrD','ned',c.prices.noEngraveDisc??70],['xAdd','add',c.prices.addin],['xPad','pad',c.prices.pad],['xCombo','combo',c.prices.combo],['xHomeShip','hs',c.prices.homeShip??70],['xDisc','dp',c.discPct],['xPts','pp',c.ptsPer]].map(x=>`<label>${t(x[0])}</label><input id="f_${x[1]}" type="number" value="${x[2]}">`).join('')}<label>${t('xEnd')}</label><input id="f_de" type="date" value="${esc(c.discEnd)}"><button class="p" id="sv1">${t('save')}</button></div><div class="c"><h3>${t('vNew')}</h3><label>${t('vCode')}</label><input id="v_c"><label>${t('vType')}</label><select id="v_t"><option value="pct">${t('vPct')}</option><option value="amt">${t('vAmt')}</option></select><label>${t('vVal')}</label><input id="v_v" type="number"><label>${t('vFor')}</label><input id="v_p"><button class="p" id="sv2">${t('vAdd')}</button><div id="vl" class="m"></div></div>`;
+  vlR();
+ }
+ if(at=='spc'){
+  const K=['h1','h2','D','f','b','tilt','dS','dD','vS','vD'];
+  A.innerHTML=`<div class="c full sc"><table><tr><th></th>${K.map(k=>'<th>'+k+'</th>').join('')}</tr>${['S','M','L'].map(s=>`<tr><td><b>${s}</b></td>${K.map(k=>`<td><input style="width:62px" data-sp="${s}.${k}" type="number" step="0.1" value="${c.specs[s][k]}"></td>`).join('')}</tr>`).join('')}</table><p class="m">h1/h2 shoulder cm · D opening · f/b front/back lip · dS/dD depth shallow/deep · vS/vD ml</p><button class="p" id="sv3">${t('save')}</button></div>`;
+ }
+ if(at=='rdm'){
+  const rm=c.redeem;
+  A.innerHTML=`<div class="c"><h3>${t('arRulesT')}</h3>
+   <div class="chk-list" style="margin-bottom:8px">
+    <label><input id="ar_en" type="checkbox"${rm.enabled?' checked':''}> <span>${t('arEn')}</span></label>
+    <label><input id="ar_fen" type="checkbox"${rm.flexEnabled?' checked':''}> <span>${t('arFlexEn')}</span></label>
+   </div>
+   <label>${t('arPtsEarn')}</label><input id="ar_pe" type="number" min="1" value="${c.ptsPer}">
+   <div class="row" style="grid-template-columns:1fr 1fr">
+    <div><label>${t('arRatePts')}</label><input id="ar_rp" type="number" min="1" value="${rm.ratePts}"></div>
+    <div><label>${t('arRateNtd')}</label><input id="ar_rn" type="number" min="1" value="${rm.rateNtd}"></div>
+   </div>
+   <div class="row" style="grid-template-columns:1fr 1fr">
+    <div><label>${t('arMin')}</label><input id="ar_min" type="number" min="1" value="${rm.minPts}"></div>
+    <div><label>${t('arStep')}</label><input id="ar_st" type="number" min="1" value="${rm.stepPts}"></div>
+   </div>
+   <div class="row" style="grid-template-columns:1fr 1fr">
+    <div><label>${t('arMax')}</label><input id="ar_max" type="number" min="0" value="${rm.maxNtd}"></div>
+    <div><label>${t('arExp')}</label><input id="ar_exp" type="number" min="0" value="${rm.expireDays}"></div>
+   </div>
+   <label>${t('arNoteEn')}</label><textarea id="ar_nen" rows="2">${esc(rm.noteEn||'')}</textarea>
+   <label>${t('arNoteZh')}</label><textarea id="ar_nzh" rows="2">${esc(rm.noteZh||'')}</textarea>
+   <button class="p" id="svRdm">${t('save')}</button>
+  </div>
+  <div class="c"><h3>${t('arCatT')}</h3>
+   <div id="ar_catlist" class="sc" style="margin-bottom:10px"></div>
+   <hr style="border:none;border-top:1px solid var(--bd);margin:10px 0">
+   <b style="font-size:13px">${t('arAddT')}</b>
+   <label>${t('arNameEn')}</label><input id="ri_en">
+   <label>${t('arNameZh')}</label><input id="ri_zh">
+   <div class="row" style="grid-template-columns:1fr 1fr">
+    <div><label>${t('arCost')}</label><input id="ri_pts" type="number" min="1" value="50"></div>
+    <div><label>${t('arVal')}</label><input id="ri_val" type="number" min="1" value="50"></div>
+   </div>
+   <label>${t('arType')}</label>
+   <select id="ri_type"><option value="amt">${t('vAmt')}</option><option value="pct">${t('vPct')}</option><option value="gift">${t('rdmTypeGift')}</option></select>
+   <button class="p" id="svRdmItem">${t('arAddBtn')}</button>
+   <hr style="border:none;border-top:1px solid var(--bd);margin:12px 0">
+   <b style="font-size:13px">${t('arAdjT')}</b>
+   <div class="row" style="grid-template-columns:1.3fr 1fr">
+    <div><label>${t('arAdjPh')}</label><input id="adj_ph" inputmode="tel"></div>
+    <div><label>${t('arAdjDelta')}</label><input id="adj_pts" type="number" value="100"></div>
+   </div>
+   <button id="svAdjPts">${t('arAdjBtn')}</button>
+  </div>
+  <div class="c full sc"><h3>${t('arLogT')}</h3><div id="ar_loglist"></div></div>`;
+  rdmAdmSubR();
+ }
+ if(at=='ord'||at=='sta')admR();
+}
+
+const vlR=()=>{const e=q('vl');if(e)e.innerHTML=Object.values(S.vouchers).map(v=>`${esc(v.code)} · ${v.type=='pct'?v.value+'%':fm(v.value)}${v.phone?' · '+esc(v.phone):''}${v.used?' · '+t('vUsed'):''}`).join('<br>')};
+
+function rend(){
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ const _hs=cfg().prices.homeShip??70;
+ if(q('sship')&&q('sship').options[2])q('sship').options[2].textContent=t('shipHome',_hs);
+ const _dn=q('cship')&&q('cship').querySelector('[data-i="dn"]');
+ if(_dn)_dn.textContent=t('dn',_hs);
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+ q('lg').textContent=lang=='zh'?'EN':'繁中';
+ document.documentElement.lang=lang=='zh'?'zh-Hant':'en';
+ const ib=q('ibr');
+ if(ib&&(!ib.dataset.l||ib.dataset.l!=lang)){
+  const v=ib.value||2;
+  ib.innerHTML=BR.map((b,i)=>`<option value="${i}">${lang=='zh'?b[2]:b[1]}</option>`).join('');
+  ib.value=v;ib.dataset.l=lang;
+ }
+ prodR();swR();adrR();recR();sumR();rdmR();trkR();acctR();
+ q('adl').hidden=adm;q('adm').hidden=!adm;admR();vlR();
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==tab));
+ document.querySelectorAll('[data-at]').forEach(b=>b.classList.toggle('on',b.dataset.at==at));
+}
+
+function go2(x){tab=x;['buy','redeem','track','acct'].forEach(k=>q('tab-'+k).hidden=k!=x);rend()}
+function route(){const a=location.hash=='#admin';q('shop').hidden=a;q('admin').hidden=!a;if(a&&adm)fillAdm()}
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.sw){
+  const[k,v]=d.sw.split('|');
+  q(k).value=v;
+  if(q('icco').checked){q('icco').checked=false}
+  rend();return;
+ }
+ if(d.go){location.hash=d.go;return}
+ if(d.tab)return go2(d.tab);
+ if(d.at){at=d.at;fillAdm();return rend()}
+ if(d.cx){const o=S.orders[d.cx];if(o&&o.status=='processing')await setSt(d.cx,'cancelled');return}
+ const id=b.id;
+ if(id=='lg'){lang=lang=='zh'?'en':'zh';localStorage.setItem('ntd_lang',lang);rend();if(adm)fillAdm()}
+ if(id=='bcat'){showCat=!showCat;dist=showCat?74:52;rend();return}
+ if(id=='bergo'){showErgo=!showErgo;rend();return}
+ if(id=='bcam'){az=-.68;el=.40;dist=showCat?74:52;return}
+ if(id=='besrst'){const r=rec();q('besh').value=r.autoH;rend();return}
+ if(id=='bg')buy(false);if(id=='bm')buy(true);
+ if(id=='tf'){trk={id:q('to').value.trim(),ph:q('tp').value.trim()};trkR()}
+ if(id=='li'||id=='rg'){
+  const p=q('up').value.trim(),pw=q('upw').value;
+  if(!/^\+?\d{8,15}$/.test(p)||pw.length<6)return toast(t('bad'));
+  const h=await sha(p+':'+pw),u=S.users[p];
+  if(id=='rg'){if(u)return toast(t('exist'));await put('users',p,{phone:p,hash:h,points:0,created:Date.now()})}
+  else if(!u||u.hash!=h)return toast(t('bad'));
+  me=p;localStorage.setItem('ntd_me',p);q('sp').value=q('sp').value||p;rend();
+ }
+ if(id=='lo'){me='';localStorage.removeItem('ntd_me');rend()}
+ if(id=='ab'){if(q('ac').value.trim().toUpperCase()=='ADMIN01'&&q('ap').value=='admin123'){adm=true;sessionStorage.setItem('ntd_adm','1');fillAdm();rend()}else toast(t('bad'))}
+ if(id=='aout'){adm=false;sessionStorage.removeItem('ntd_adm');rend()}
+ if(id=='sv1'){
+  const n=k=>+q('f_'+k).value;
+  await put('config','main',{...cfg(),prices:{std:n('std'),bespoke:n('bes'),noEngraveDisc:n('ned'),addin:n('add'),pad:n('pad'),combo:n('combo'),homeShip:n('hs')},discPct:n('dp'),ptsPer:n('pp')||10,discEnd:q('f_de').value||'2027-01-01'});
+  toast(t('saved'));
+ }
+ if(id=='sv2'){const c=q('v_c').value.trim().toUpperCase(),v=+q('v_v').value;if(!c||!v)return;await put('vouchers',c,{code:c,type:q('v_t').value,value:v,phone:q('v_p').value.trim(),used:false});vlR();toast(t('saved'))}
+ if(id=='sv3'){const sp=JSON.parse(JSON.stringify(cfg().specs));document.querySelectorAll('[data-sp]').forEach(i=>{const[s,k]=i.dataset.sp.split('.');sp[s][k]=+i.value});await put('config','main',{...cfg(),specs:sp});toast(t('saved'))}
+ if(d.rdmItem){await doItemRedeem(d.rdmItem);return}
+ if(d.useVc){q('sv').value=d.useVc;go2('buy');sumR();toast(t('rdmApplied',d.useVc));return}
+ if(id=='bFlexRdm'){await doFlexRedeem();return}
+ if(id=='svRdm'){
+  const c=cfg();
+  const rm={
+   ...c.redeem,
+   enabled:q('ar_en').checked,
+   flexEnabled:q('ar_fen').checked,
+   ratePts:Math.max(1,+q('ar_rp').value||10),
+   rateNtd:Math.max(1,+q('ar_rn').value||10),
+   minPts:Math.max(1,+q('ar_min').value||10),
+   stepPts:Math.max(1,+q('ar_st').value||1),
+   maxNtd:Math.max(0,+q('ar_max').value||0),
+   expireDays:Math.max(0,+q('ar_exp').value||0),
+   noteEn:q('ar_nen').value.trim(),
+   noteZh:q('ar_nzh').value.trim()
+  };
+  await put('config','main',{...c,ptsPer:Math.max(1,+q('ar_pe').value||10),redeem:rm});
+  toast(t('saved'));return;
+ }
+ if(id=='svRdmItem'){
+  const en=q('ri_en').value.trim(),zh=q('ri_zh').value.trim(),pts=Math.max(1,+q('ri_pts').value||0),val=Math.max(1,+q('ri_val').value||0),tp=q('ri_type').value;
+  if((!en&&!zh)||!pts)return;
+  const c=cfg(),items=[...(c.redeem.items||[]),{id:'rw'+Date.now().toString(36),en:en||zh,zh:zh||en,pts,type:tp,val,active:true}];
+  await put('config','main',{...c,redeem:{...c.redeem,items}});
+  q('ri_en').value='';q('ri_zh').value='';toast(t('saved'));return;
+ }
+ if(d.togRi){
+  const c=cfg(),items=(c.redeem.items||[]).map(x=>x.id==d.togRi?{...x,active:x.active===false?true:false}:x);
+  await put('config','main',{...c,redeem:{...c.redeem,items}});toast(t('saved'));return;
+ }
+ if(d.delRi){
+  const c=cfg(),items=(c.redeem.items||[]).filter(x=>x.id!=d.delRi);
+  await put('config','main',{...c,redeem:{...c.redeem,items}});toast(t('saved'));return;
+ }
+ if(id=='svAdjPts'){
+  const ph=q('adj_ph').value.trim(),dl=Math.trunc(+q('adj_pts').value||0),u=S.users[ph];
+  if(!u)return toast(t('arAdjNoUser'));
+  await put('users',ph,{...u,points:Math.max(0,(u.points||0)+dl)});
+  toast(t('saved'));return;
+ }
+});
+
+document.addEventListener('change',e=>{const d=e.target.dataset||{};if(d.st)setSt(d.st,e.target.value);if(d.rst)setRdmSt(d.rst,e.target.value)});
+document.addEventListener('input',e=>{if(e.target&&e.target.id=='flexPts')updFlexPrev()});
+['ibr','ih','iw','ifd','isn','imed','ineu','icco','ibs','besh','best','iengr','nm','el','c1cust','c2cust','sship'].forEach(i=>q(i).addEventListener('input',()=>{
+ if(i=='ibr'){const b=BR[+q('ibr').value];q('ih').value=b[4];q('iw').value=b[5]}
+ rend();
+}));
+['sv','sp','spay','add_bowl','add_pad'].forEach(i=>q(i).addEventListener('input',sumR));
+['add_bowl','add_pad'].forEach(i=>q(i).addEventListener('change',sumR));
+q('sship').addEventListener('change',rend);
+q('sc').addEventListener('change',()=>{q('sd').value='';dsR()});
+window.addEventListener('hashchange',route);
+window.addEventListener('storage',e=>{if(e.key==LS&&e.newValue){Object.assign(S,JSON.parse(e.newValue));S.redemptions=S.redemptions||{};rend()}});
+
+(async()=>{
+ rend();
+ const b=BR[2];
+ q('ibr').value=2;q('ih').value=b[4];q('iw').value=b[5];
+ rend();setTimeout(()=>{resize();build()},40);
+ try{DB=window.claude?await claude.use('db'):null}catch(e){DB=null}
+ if(DB)['config','orders','users','vouchers','visits','redemptions'].forEach(c=>DB.collection(c).onSnapshot(sn=>{S[c]={};sn.docs.forEach(d=>S[c][d.id]=d.data());rend()},()=>{}));
+ else try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'));S.redemptions=S.redemptions||{}}catch(e){}
+ let v=localStorage.getItem('ntd_vid');if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem('ntd_vid',v)}
+ const day=ymd(Date.now());put('visits',v+'_'+day,{vid:v,day},1);route();rend();
+})();
+})();
+</script>
+</body></html>
